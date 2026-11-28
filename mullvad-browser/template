@@ -1,6 +1,6 @@
 # Template file for 'mullvad-browser'
 pkgname=mullvad-browser
-version=16.0.2
+version=16.0.3
 revision=1
 archs="x86_64"
 create_wrksrc=no
@@ -11,7 +11,7 @@ maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="MPL-2.0"
 homepage="https://mullvad.net/browser"
 distfiles="https://github.com/mullvad/mullvad-browser/releases/download/${version}/mullvad-browser_${version}-1_amd64.deb"
-checksum=6b2ce9510216ff8ad186fdd8ee0a80360d3e4362e96cce87b757580e929cc98f
+checksum=e57235a7cd25b19a2a7fa492011dc4e892bd27860f0bba681056996e9fa65c6e
 provides="mullvad-browser-bin-${version}_${revision}"
 replaces="mullvad-browser-bin>=0"
 nopie=yes

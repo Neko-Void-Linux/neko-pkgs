@@ -3,41 +3,39 @@ pkgname=falcond
 version=2.0.14
 revision=9
 archs="x86_64*"
-hostmakedepends="zig-nk git"
+build_wrksrc="falcond-2.0.14/falcond"
+hostmakedepends="zig-nk"
 depends="dbus scx"
 short_desc="Advanced Linux Gaming Performance Daemon"
 maintainer="JavierC <javiercyt@atomicmail.io>"
 license="MIT"
 homepage="https://github.com/PikaOS-Linux/falcond"
-distfiles="https://github.com/Neko-Void-Linux/falcond/releases/download/${version}/falcond-${version}.tar.gz"
-checksum=cb13918088ef42cb57e452552046fa265ca9fc08184550226f283725b944f984
+distfiles="https://github.com/Neko-Void-Linux/falcond/releases/download/${version}/falcond-${version}.tar.gz
+ https://github.com/PikaOS-Linux/falcond-profiles/archive/2c521cbe01a3fb092ef3ddf61b111a600ef9f673.tar.gz"
+checksum="cb13918088ef42cb57e452552046fa265ca9fc08184550226f283725b944f984
+ fd8d321e5c7626892a198ee6c40ed107b577ed450bed441f6c6a3121a81671ff"
+broken="requiere Zig 0.16, sus deps otter no soportan 0.17"
 nopie=yes
 
-post_extract() {
-	git clone --depth 1 https://github.com/PikaOS-Linux/falcond-profiles.git falcond/profiles
-}
-
 do_build() {
-	cd falcond
 	zig build -Doptimize=ReleaseFast -Dcpu=baseline
 }
 
 do_install() {
-	cd falcond
-
 	vbin zig-out/bin/falcond
 
 	vmkdir usr/share/falcond
-	cp -r profiles/usr/share/falcond/* ${DESTDIR}/usr/share/falcond/
+	vcopy "${XBPS_BUILDDIR}/falcond-2.0.14/falcond-profiles-*/usr/share/falcond/*" \
+		usr/share/falcond
 
 	vmkdir etc/sv/falcond
-	cat << 'EOF' > ${DESTDIR}/etc/sv/falcond/run
-#!/bin/sh
-exec falcond
-EOF
-	chmod 755 ${DESTDIR}/etc/sv/falcond/run
+	vinstall "${FILESDIR}/run" 755 etc/sv/falcond run
 
 	vmkdir var/lib/falcond
 
-	[ -f ../LICENSE ] && vlicense ../LICENSE
+	if [ -f LICENSE ]; then
+		vlicense LICENSE
+	elif [ -f ../LICENSE ]; then
+		vlicense ../LICENSE
+	fi
 }
