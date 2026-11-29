@@ -10,7 +10,8 @@ makedepends="dbus-devel ffmpeg6-devel glib-devel libX11-devel
  libXi-devel libXrandr-devel libXrender-devel libcap-devel libdrm-devel
  libglvnd-devel libva-devel libxkbcommon-devel pango-devel pulseaudio-devel
  wayland-devel"
-depends="gpu-screen-recorder-nk gpu-screen-recorder-notification-nk libcap-progs"
+depends="gpu-screen-recorder-nk gpu-screen-recorder-notification-nk
+ libcap-progs"
 short_desc="ShadowPlay-like UI for gpu-screen-recorder"
 maintainer="Dicov <SrDicov@gmail.com>"
 license="GPL-3.0-only, OFL-1.1, CC-BY-SA-3.0, CC0-1.0, CC-BY-4.0"
@@ -20,11 +21,11 @@ checksum=495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54
 provides="gpu-screen-recorder-ui-${version}_${revision}"
 replaces="gpu-screen-recorder-ui>=0"
 
-post_patch() {
+pre_configure() {
 	vsed -i -e \
-		"s|join_paths\(gsr_ui_resources_path, 'tools'\)|'/usr/libexec/gsr-ui'|g" \
-		tools/*/meson.build
-	vsed -i -e \
-		's|(this->)?resources_path \+ "tools/gsr-video-|"/usr/libexec/gsr-ui/gsr-video-|g' \
+		"s|join_paths.*, 'tools'.*|'/usr/libexec/gsr-ui',|g" \
+		tools/gsr-video-*/meson.build
+	local _dst='"/usr/libexec/gsr-ui/gsr-video-'
+	vsed -i -e "s|[^ (=\"]*resources_path . \"tools/gsr-video-|${_dst}|g" \
 		src/Overlay.cpp
 }
