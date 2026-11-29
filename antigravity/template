@@ -9,7 +9,7 @@ depends="gtk+3 libnotify nss libXScrnSaver at-spi2-core cups libxkbcommon
  alsa-lib pango cairo gdk-pixbuf dbus libXtst libXcomposite libXdamage
  libXfixes libXrandr atk nspr"
 short_desc="Antigravity Hub (AI Agent IDE)"
-maintainer="Orphaned <orphan@voidlinux.org>"
+maintainer="SrDicov <SrDicov@gmail.com>"
 license="custom:Proprietary"
 homepage="https://antigravity.ai"
 _buildid=5596661662220288
