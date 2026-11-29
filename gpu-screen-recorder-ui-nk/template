@@ -4,10 +4,12 @@ version=2.0.0
 revision=1
 build_style=meson
 configure_args="-Dcapabilities=false"
-hostmakedepends="pkg-config meson desktop-file-utils wayland-devel"
-makedepends="pango-devel libX11-devel libXrandr-devel libXrender-devel libXcomposite-devel
- libXfixes-devel libXext-devel libXi-devel libXcursor-devel libxkbcommon-devel
- libglvnd-devel pulseaudio-devel libdrm-devel dbus-devel libcap-devel wayland-devel"
+hostmakedepends="pkg-config meson ninja desktop-file-utils wayland-devel"
+makedepends="dbus-devel ffmpeg6-devel glib-devel libX11-devel
+ libXcomposite-devel libXcursor-devel libXext-devel libXfixes-devel
+ libXi-devel libXrandr-devel libXrender-devel libcap-devel libdrm-devel
+ libglvnd-devel libva-devel libxkbcommon-devel pango-devel pulseaudio-devel
+ wayland-devel"
 depends="gpu-screen-recorder-nk gpu-screen-recorder-notification-nk libcap-progs"
 short_desc="ShadowPlay-like UI for gpu-screen-recorder"
 maintainer="Dicov <SrDicov@gmail.com>"
