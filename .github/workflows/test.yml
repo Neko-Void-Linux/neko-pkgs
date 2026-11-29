@@ -46,12 +46,12 @@ jobs:
           REPO_URL="${REPO_URL:-https://github.com/${{ github.repository_owner }}/neko-pkgs.git}"
           git clone --depth 1 "$REPO_URL" /tmp/custompkgs
           cp -rf /tmp/custompkgs/* /tmp/void-packages/srcpkgs/
-          echo "#nnothing" >> common/build-style/none.sh
-          cat << 'EOF' >> common/shlibs
-          libscenefx-0.5.so scenefx-nk-0.5_1
-          libQt6Pas.so.6 libqt6pas-6.2.10_1
-          libcrypto.so.1.1 libssl1.1-1.1.1w_1
-          EOF
+          echo "#nothing" >> common/build-style/none.sh
+          printf '%s\n' \
+            'libscenefx-0.5.so scenefx-nk-0.5_1' \
+            'libQt6Pas.so.6 libqt6pas-6.2.10_1' \
+            'libcrypto.so.1.1 libssl1.1-1.1.1w_1' \
+            'liblsfg-vk-layer.so lsfg-vk-2026.2.0.0_1' >> common/shlibs
           chown -R builder:builder /tmp/void-packages
 
       - name: Build package
