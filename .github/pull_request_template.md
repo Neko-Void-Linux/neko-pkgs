@@ -12,6 +12,7 @@
 - [ ] Build system or template cleanup
 
 ## Checklist
+- [ ] I read [AI-POLICY](https://github.com/Neko-Void-Linux/Neko-Void/blob/main/.github/AI_POLICY.md)
 - [ ] The package builds cleanly with `./xbps-src pkg <package_name>`
 - [ ] `xlint` passes without errors or unexpected warnings
 - [ ] Checksums (`checksum`) and `homepage` / `distfiles` are valid
