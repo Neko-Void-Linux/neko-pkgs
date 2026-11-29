@@ -19,3 +19,12 @@ distfiles="https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.${version}.t
 checksum=495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54
 provides="gpu-screen-recorder-ui-${version}_${revision}"
 replaces="gpu-screen-recorder-ui>=0"
+
+post_patch() {
+	vsed -i -e \
+		"s|join_paths\(gsr_ui_resources_path, 'tools'\)|'/usr/libexec/gsr-ui'|g" \
+		tools/*/meson.build
+	vsed -i -e \
+		's|(this->)?resources_path \+ "tools/gsr-video-|"/usr/libexec/gsr-ui/gsr-video-|g' \
+		src/Overlay.cpp
+}
