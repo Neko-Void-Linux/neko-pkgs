@@ -1,7 +1,7 @@
 # Template file for 'windscribe-desktop'
 pkgname=windscribe-desktop
-version=2.24.12
-revision=4
+version=2.25.8
+revision=1
 archs="x86_64"
 build_style=fetch
 short_desc="Windscribe Desktop VPN Client (proprietary...)"
@@ -9,7 +9,7 @@ maintainer="JavierC <javiercyt@atomicmail.io>"
 license="custom:proprietary"
 homepage="https://windscribe.com"
 distfiles="https://deploy.totallyacdn.com/desktop-apps/${version}/windscribe_${version}_amd64.deb"
-checksum=9a27a51ede9cb24f5ffbc830db890c380700f328248b94351bd48e9811dbf2f4
+checksum=25890b93576c753385e549548f60dd27d270768d047d1cd2c0fa550619d0e64b
 provides="windscribe-desktop-bin-${version}_${revision}"
 replaces="windscribe-desktop-bin>=0"
 nopie=yes

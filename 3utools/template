@@ -1,6 +1,6 @@
 # Template file for '3utools'
 pkgname=3utools
-version=9.03.003
+version=9.05.005
 revision=1
 archs="x86_64"
 hostmakedepends="bsdtar patchelf file"
@@ -11,7 +11,7 @@ license="custom:Proprietary"
 homepage="https://www.3u.com"
 _site="https://dl.3u.com/update/v900/dl/linux/x64"
 distfiles="${_site}/com.3u.3utools_${version}_amd64.deb"
-checksum=3431e97e5b2dde0c1f8365ef5e0c15d79a11572d58dc0236029777a76b596fef
+checksum=f9c0a195b2469d87d8c62a2e3e1ee5918638d0398149dabcc56e750d502eba37
 replaces="3utools-bin>=0"
 provides="3utools-bin-${version}_${revision}"
 nostrip=yes

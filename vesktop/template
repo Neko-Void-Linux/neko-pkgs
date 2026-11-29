@@ -1,6 +1,6 @@
 # Template file for 'vesktop'
 pkgname=vesktop
-version=1.7.0
+version=1.7.2
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -12,7 +12,7 @@ maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="GPL-3.0-or-later, MIT"
 homepage="https://github.com/Vencord/Vesktop"
 distfiles="https://github.com/Vencord/Vesktop/releases/download/v${version}/vesktop_${version}_amd64.deb"
-checksum=ddddd9b50d3075ff2e9f298605fe1a90aec7dc9804ae0bfeea1f55ab7928850d
+checksum=a7cf16d453d26d3401350c27b8d34d8e35a0af68027df95139750b8b7c9e3df9
 nostrip=yes
 nopie=yes
 noshlibprovides=yes
