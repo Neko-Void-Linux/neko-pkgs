@@ -13,7 +13,7 @@ homepage="https://github.com/Neko-Void-Linux/Neko-Apps"
 
 distfiles="https://github.com/Neko-Void-Linux/Neko-Apps/releases/download/${version}/Neko-Apps-${version}.tar.gz"
 
-checksum=9fa2cc8f9dbbc4095722fcafedfd677d417dfe2138c0ecf7c0f7ae303b140047
+checksum=57649c474ad38444a02c254e3f3d3dcd8ed4ab50deaf715ca27988251c81e936
 
 post_extract() {
 	mv Neko-Apps-${version} ${pkgname}-${version}
