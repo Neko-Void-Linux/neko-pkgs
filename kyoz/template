@@ -9,7 +9,7 @@ license="WTFPL"
 homepage="https://github.com/Neko-Void-Linux/kyoz"
 _commit=24f8e87a15f08a6fb52a261ffed821e15bf3dbca
 distfiles="https://github.com/Neko-Void-Linux/kyoz/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=d660b873030d4844ecdbd379ed2f4c9fed0c3411544ec98b203e6f97325fa90a
+checksum=06a98bbe3ef485b673f79c7a03919352ea974e448bbfe575544a9243cd585806
 
 do_build() {
 	zig build-exe kyo.zig -mcpu=baseline -O ReleaseSafe
