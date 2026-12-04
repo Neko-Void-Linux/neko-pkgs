@@ -14,10 +14,3 @@ distfiles="https://github.com/lxqt/screengrab/releases/download/${version}/scree
 provides="screengrab-${version}_${revision}"
 checksum=46f551f5297dae9507a0c5cab159d073972e680521a03edb0ee959c6c22806e8
 
-do_configure() {
-    vmkdir build
-    cd build
-    cmake --build -DSG_DBUS_NOTIFY ../
-    vmake
-    vmake install
-}
