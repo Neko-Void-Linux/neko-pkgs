@@ -12,3 +12,4 @@ license="GPL-2.0"
 homepage="https://github.com/lxqt/screengrab"
 distfiles="https://github.com/lxqt/screengrab/releases/download/${version}/screengrab-${version}.tar.xz"
 provides="screengrab-${version}_${revision}"
+checksum=46f551f5297dae9507a0c5cab159d073972e680521a03edb0ee959c6c22806e8
