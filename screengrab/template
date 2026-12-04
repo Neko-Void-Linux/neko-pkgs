@@ -1,0 +1,14 @@
+# Template file for 'screengrab'
+pkgname=screengrab
+version=3.3.0
+revision=1
+archs="x86_64"
+build_style=cmake
+hostmakedepends="qt6-base qt6-tools cmake lxqt-build-tools tar xz"
+depends="qt6-wayland kf6-kwindowsystem layershell-qt libqtxdg"
+short_desc="Screenshot LXQT utility for Void Linux"
+maintainer="JMX <https://github.com/JMX369>"
+license="GPL-2.0"
+homepage="https://github.com/lxqt/screengrab"
+distfiles="https://github.com/lxqt/screengrab/releases/download/${version}/screengrab-${version}.tar.xz"
+provides="screengrab-${version}_${revision}"
