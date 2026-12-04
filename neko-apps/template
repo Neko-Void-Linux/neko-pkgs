@@ -1,7 +1,7 @@
 # Template file for 'neko-apps'
 pkgname=neko-apps
 version=2.2.0
-revision=1
+revision=2
 build_style=cmake
 hostmakedepends="cmake pkg-config"
 makedepends="gtk+3-devel"
@@ -10,9 +10,7 @@ short_desc="Gestor gráfico nativo de paquetes para Neko Void Linux (C++/GTK3)"
 maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/Neko-Void-Linux/Neko-Apps"
-
-distfiles="https://github.com/Neko-Void-Linux/Neko-Apps/releases/download/${version}/Neko-Apps-${version}.tar.gz"
-
+distfiles="https://github.com/Neko-Void-Linux/Neko-Apps/archive/refs/tags/${version}.tar.gz"
 checksum=57649c474ad38444a02c254e3f3d3dcd8ed4ab50deaf715ca27988251c81e936
 
 post_extract() {
