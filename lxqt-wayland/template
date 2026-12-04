@@ -8,6 +8,9 @@ maintainer="JMX <https://github.com/JMX369>"
 license="GPL-2.0-or-later"
 homepage="https://github.com/orgs/lxqt"
 
+do_install() {
+}
+
 post_install() {
 	vlicense LICENSE
 }
