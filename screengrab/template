@@ -6,8 +6,7 @@ build_style=cmake
 configure_args="-DWaylandScanner_EXECUTABLE=/usr/bin/wayland-scanner"
 hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland perl wayland-devel"
 makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
-qt6-tools-devel kf6-kwindowsystem-devel layer-shell-qt-devel libqtxdg-devel
-libX11-devel libX11-XCB-devel"
+qt6-tools-devel kf6-kwindowsystem-devel layer-shell-qt-devel libqtxdg-devel"
 depends="qt6-wayland kf6-kwindowsystem layer-shell-qt libqtxdg"
 short_desc="Screenshot LXQT utility"
 maintainer="JMX <JMX@users.noreply.github.com>"
