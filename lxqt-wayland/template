@@ -1,6 +1,7 @@
 # Template file for 'lxqt-wayland'
 pkgname=lxqt-wayland
 version=1.0
+revision=1
 depends="lximage-qt lxqt-about lxqt-admin lxqt-config lxqt-menu-data qt6-dbus lxqt-notificationd lxqt-openssh-askpass lxqt-policykit lxqt-powermanagement lxqt-runner lxqt-session lxqt-wayland-session lxqt-themes lxqt-qtplugin xdg-desktop-portal-lxqt wofi libdbusmenu-lxqt labwc lxqt-sudo kf6-modemmanager-qt qt6-dbus dbus startup-notifications dmcg-dbuster qps qtemilnal qtermwidget lxqt-globalkeys labwc-tweaks-qt"
 short_desc="LXQT Desktop Enviroment for Wayland"
 maintainer="JMX <https://github.com/JMX369>"
