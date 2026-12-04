@@ -1,17 +1,17 @@
 # Template file for 'screengrab'
 pkgname=screengrab
-version=3.2.0
+version=3.3.0
 revision=1
 build_style=cmake
 configure_args="-DWaylandScanner_EXECUTABLE=/usr/bin/wayland-scanner"
 hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland perl wayland-devel"
 makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
-qt6-tools-devel kf6-kwindowsystem-devel layer-shell-qt-devel libqtxdg-devel"
+ qt6-tools-devel kf6-kwindowsystem-devel layer-shell-qt-devel libqtxdg-devel"
 depends="qt6-wayland kf6-kwindowsystem layer-shell-qt libqtxdg"
-short_desc="Screenshot LXQT utility"
+short_desc="LXQt screenshot utility"
 maintainer="JMX <JMX@users.noreply.github.com>"
 license="GPL-2.0-or-later"
-homepage="https://github.com/lxqt/screengrab"
+homepage="https://lxqt-project.org"
 distfiles="https://github.com/lxqt/screengrab/releases/download/${version}/screengrab-${version}.tar.xz"
 checksum=46f551f5297dae9507a0c5cab159d073972e680521a03edb0ee959c6c22806e8
 
