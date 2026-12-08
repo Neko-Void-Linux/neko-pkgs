@@ -7,7 +7,7 @@ configure_args="-DWaylandScanner_EXECUTABLE=/usr/bin/wayland-scanner"
 hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland perl wayland-devel"
 makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
 qt6-tools-devel libqtxdg-devel kguiaddons-devel liblxqt-devel libX11-devel"
-depends="liblxqt lxqt-wayland qt6-base kguiaddons qt6-tools libX11"
+depends="liblxqt qt6-base kguiaddons qt6-tools libX11"
 short_desc="LXQt clipboard utility"
 maintainer="JMX369 <JMX369@users.noreply.github.com>"
 license="GPL-2.0-or-later"
