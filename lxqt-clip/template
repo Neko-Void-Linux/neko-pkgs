@@ -1,0 +1,15 @@
+# Template file for 'lxqt-clip'
+pkgname=lxqt-clip
+version=2.5.0
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland wayland-devel"
+makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
+qt6-tools-devel libqtxdg-devel kguiaddons-devel"
+depends="liblxqt qt6-base kguiaddons qt6-tools libX11"
+short_desc="LXQt screenshot utility"
+maintainer="JMX369 <JMX369@users.noreply.github.com>"
+license="GPL-2.0-or-later"
+homepage="https://lxqt-project.org"
+distfiles="https://github.com/lxqt/lxqt-clip/releases/${version}/lxqt-clip-${version}.tar.xz"
+checksum=01c51153f66d4059253330f4bde134c5b42223339f059ed45733b50bc4b4f87f
