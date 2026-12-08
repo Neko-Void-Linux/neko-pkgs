@@ -8,3 +8,7 @@ short_desc="LXQT Desktop Enviroment Meta-Package for Wayland"
 maintainer="JMX <JMX@users.noreply.github.com>"
 license="BSD-2-Clause"
 homepage="https://lxqt-project.org"
+
+do_configure() {
+	ln -s /usr/lib/qt6/bin/qdbus /usr/local/bin/qdbus6
+}
