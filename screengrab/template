@@ -1,6 +1,6 @@
 # Template file for 'screengrab'
 pkgname=screengrab
-version=3.2.0
+version=3.3.0
 revision=1
 build_style=cmake
 configure_args="-DWaylandScanner_EXECUTABLE=/usr/bin/wayland-scanner"
