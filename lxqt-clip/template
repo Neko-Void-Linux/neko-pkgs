@@ -11,5 +11,5 @@ short_desc="LXQt clipboard utility"
 maintainer="JMX369 <JMX369@users.noreply.github.com>"
 license="GPL-2.0-or-later"
 homepage="https://lxqt-project.org"
-distfiles="https://github.com/lxqt/lxqt-clip/releases/${version}/lxqt-clip-${version}.tar.xz"
+distfiles="https://github.com/lxqt/lxqt-clip/releases/download/2.5.0/lxqt-clip-2.5.0.tar.xz"
 checksum=01c51153f66d4059253330f4bde134c5b42223339f059ed45733b50bc4b4f87f
