@@ -12,7 +12,7 @@ homepage="https://github.com/sertacartun/swaytiles"
 _gitcommit=160c2aa
 distfiles="https://github.com/sertacartun/swaytiles/archive/${_gitcommit}.tar.gz"
 wrksrc="swaytiles-${_gitcommit}"
-checksum=160c2aa436933301bead3089d469ba669391f4c5
+checksum=931d7bb4f270956f98ebeff8ca72ca85b3189ac30a39a53f9aa7aa638dfbc727
 
 do_install() {
     vmkdir usr/lib/swaytiles
