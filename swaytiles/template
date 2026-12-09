@@ -2,7 +2,6 @@
 pkgname=swaytiles
 version=0.1.0
 revision=1
-metapackage=yes
 hostmakedepends="python3"
 depends="python3 sway"
 short_desc="Per-workspace tiling layouts for sway"
