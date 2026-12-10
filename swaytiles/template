@@ -1,0 +1,25 @@
+# Template file for 'swaytiles'
+pkgname=swaytiles
+version=0.1.0
+revision=1
+hostmakedepends="python3"
+depends="python3 sway"
+short_desc="Per-workspace tiling layouts for sway"
+maintainer="JMX369 <jesusmxyx@gmail.com>"
+license="MIT"
+homepage="https://github.com/sertacartun/swaytiles"
+_gitcommit=160c2aa
+distfiles="https://github.com/sertacartun/swaytiles/archive/${_gitcommit}.tar.gz"
+wrksrc="swaytiles-${_gitcommit}"
+checksum=931d7bb4f270956f98ebeff8ca72ca85b3189ac30a39a53f9aa7aa638dfbc727
+
+do_install() {
+    vmkdir usr/lib/swaytiles
+    vinstall swaytiles.py 644 usr/lib/swaytiles swaytiles.py
+    python3 -m py_compile "${DESTDIR}/usr/lib/swaytiles/swaytiles.py"
+
+    vinstall contrib/swaytiles 755 usr/bin swaytiles
+
+    vmkdir usr/share/doc/swaytiles
+    vinstall README.md 644 usr/share/doc/swaytiles
+}

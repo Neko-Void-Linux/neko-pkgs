@@ -9,7 +9,7 @@ makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
 qt6-tools-devel kf6-kwindowsystem-devel layer-shell-qt-devel libqtxdg-devel"
 depends="qt6-wayland kf6-kwindowsystem layer-shell-qt libqtxdg"
 short_desc="LXQt screenshot utility"
-maintainer="JMX <JMX@users.noreply.github.com>"
+maintainer="JMX <jesusmxyx@gmail.com>"
 license="GPL-2.0-or-later"
 homepage="https://lxqt-project.org"
 distfiles="https://github.com/lxqt/screengrab/releases/download/${version}/screengrab-${version}.tar.xz"
