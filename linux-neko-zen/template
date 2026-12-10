@@ -14,7 +14,7 @@ checksum="1a9220376cdb53a67fc471b84306ee6553462d606e1ac3b5ae022fcb1f823f64"
 provides="linux-neko-zen-bin-${version}_${revision}"
 replaces="linux-neko-zen-bin>=0"
 triggers="kernel-hooks"
-kernel_hooks_version="7.2.6-zen-neko+"
+kernel_hooks_version="7.3.8-zen-neko+"
 do_install() {
 	vmkdir boot
 	vmkdir usr/lib/modules
