@@ -1,14 +1,48 @@
 # Template file for 'lxqt-wayland'
 pkgname=lxqt-wayland
 version=1.0
-revision=19
+revision=20
 metapackage=yes
-depends="qps lximage-qt pavucontrol-qt lxqt-about lxqt-admin lxqt-config lxqt-panel lxqt-archiver lxqt-menu-data qt6-dbus lxqt-notificationd lxqt-openssh-askpass lxqt-policykit lxqt-powermanagement lxqt-runner lxqt-session lxqt-wayland-session lxqt-themes lxqt-qtplugin xdg-desktop-portal-lxqt wofi libdbusmenu-lxqt labwc lxqt-sudo kf6-modemmanager-qt qt6-dbus dbus startup-notification qps qterminal qtermwidget lxqt-clip lxqt-globalkeys labwc-tweaks-qt breeze-icons xdg-utils elogind upower pcmanfm-qt screengrab"
-short_desc="LXQT Desktop Enviroment Meta-Package for Wayland"
+depends="
+ breeze-icons
+ dbus
+ elogind
+ kf6-modemmanager-qt
+ labwc
+ labwc-tweaks-qt
+ libdbusmenu-lxqt
+ lximage-qt
+ lxqt-about
+ lxqt-admin
+ lxqt-archiver
+ lxqt-clip
+ lxqt-config
+ lxqt-globalkeys
+ lxqt-menu-data
+ lxqt-notificationd
+ lxqt-openssh-askpass
+ lxqt-panel
+ lxqt-policykit
+ lxqt-powermanagement
+ lxqt-qtplugin
+ lxqt-runner
+ lxqt-session
+ lxqt-sudo
+ lxqt-themes
+ lxqt-wayland-session
+ pavucontrol-qt
+ pcmanfm-qt
+ qps
+ qt6-dbus
+ qterminal
+ qtermwidget
+ screengrab
+ startup-notification
+ upower
+ wofi
+ xdg-desktop-portal-lxqt
+ xdg-utils"
+short_desc="LXQt desktop environment meta-package for Wayland"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
-license="BSD-2-Clause"
+license="BSD-2-Clause" # Suppress xlint warning: vlicense
 homepage="https://lxqt-project.org"
-
-do_configure() {
-	ln -s /usr/lib/qt6/bin/qdbus /usr/local/bin/qdbus6
-}
