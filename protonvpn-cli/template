@@ -1,6 +1,6 @@
 # Template file for 'protonvpn-cli'
 pkgname=protonvpn-cli
-version=1.1.1
+version=1.1.3
 revision=1
 archs="x86_64*"
 build_style=python3-module
@@ -12,4 +12,4 @@ maintainer="Voiders <repo@voiders.dev>"
 license="GPL-3.0-or-later"
 homepage="https://protonvpn.com"
 distfiles="https://github.com/ProtonVPN/proton-vpn-cli/archive/refs/tags/v${version}.tar.gz"
-checksum=b914b50bfbdd447a9c5eb09eed2de00475c729e672410f754070de730d117396
+checksum=67ce3113a24770472a62f746dfeedd466ff55254438f773cdbbb04809a91f5d6

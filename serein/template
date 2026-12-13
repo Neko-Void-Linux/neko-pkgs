@@ -1,6 +1,6 @@
 # Template file for 'serein'
 pkgname=serein
-version=1.0.0pre20261129.108
+version=1.0.0pre20261210.125
 revision=1
 archs="x86_64"
 build_style=fetch
@@ -12,9 +12,9 @@ short_desc="Experimental unofficial native Discord client"
 maintainer="Dicov <SrDicov@gmail.com>"
 license="MIT, Apache-2.0"
 homepage="https://github.com/ViceVerse-cz/Serein"
-_tag=v1.0.0-nightly.20261129.108
+_tag=v1.0.0-nightly.20261210.125
 distfiles="https://github.com/ViceVerse-cz/Serein/releases/download/${_tag}/serein-${_tag}-Linux-X64.AppImage"
-checksum=e24298a04b437d58e20471a884cd63b3fcd4d481162bb26eff0b6f4b3a409f6e
+checksum=e275969a3b55f1787791ca34df8b2028604497f3b6f548c3c5daa08ebec322cf
 provides="serein-bin-${version}_${revision}"
 replaces="serein-bin>=0"
 nostrip=yes
