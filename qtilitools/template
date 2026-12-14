@@ -1,0 +1,16 @@
+# Template file for 'qtilitools'
+pkgname=qtilitools
+version=0.1.2
+revision=1
+build_style=cmake
+depends="qt6-base qt6-tools"
+short_desc="Scripts/commands used in the Qtilities organization"
+maintainer="JMX369 <jesusmxyx@gmail.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/qtilities/qtilitools"
+distfiles="https://github.com/qtilities/qtilitools/archive/${version}.tar.gz"
+checksum=79aa0c5f2b742b38346b83234a4e26d7b4a633f1eba47c89a9ee9309d7ef2a8d
+
+post_install() {
+	vlicense COPYING
+}

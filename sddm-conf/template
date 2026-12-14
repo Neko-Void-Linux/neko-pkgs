@@ -1,0 +1,20 @@
+# Template file for 'sddm-conf'
+pkgname=sddm-conf
+version=0.4.1
+revision=1
+build_style=cmake
+# Upstream defaults to Qt5; build against Qt6
+configure_args="-DPROJECT_QT_VERSION=6"
+hostmakedepends="qtilitools qt6-base qt6-tools perl"
+makedepends="qt6-base-devel"
+depends="hicolor-icon-theme polkit sddm"
+short_desc="SDDM configuration tool"
+maintainer="JMX369 <jesusmxyx@gmail.com>"
+license="MIT"
+homepage="https://github.com/qtilities/sddm-conf"
+distfiles="https://github.com/qtilities/sddm-conf/archive/${version}.tar.gz"
+checksum=0e2af01bcbc92bee3514e4452547bd399cbe2bd02f8a4f9101ea02a15d098627
+
+post_install() {
+	vlicense COPYING
+}

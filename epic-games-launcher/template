@@ -1,6 +1,6 @@
 # Template file for 'epic-games-launcher'
 pkgname=epic-games-launcher
-version=0.132.0
+version=0.134.0
 revision=1
 archs="x86_64"
 _download="https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb"
