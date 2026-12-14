@@ -6,30 +6,28 @@ cuentas Ely.by (también puedes seguir usando cuentas Microsoft/Mojang).
 
 == Java ==
 
-Es posible que no tengas la versión correcta de Java instalada para ejecutar
-ciertas versiones de Minecraft. Para Minecraft 1.17 y superior instala
-openjdk17-jre; para versiones anteriores instala openjdk8-jre.
-
-Si quieres que el lanzador descargue Java automáticamente, instala
-openjdk17 (JDK completo, no solo JRE).
+Es posible que necesites instalar una versión de Java acorde con la versión
+de Minecraft que quieras ejecutar (por ejemplo `openjdk8-jre` para 1.16.5 o
+anteriores, `openjdk17-jre` para 1.17–1.20.4 y `openjdk21-jre` para 1.20.5 o
+superior).
 
 == Problemas gráficos ==
 
-Si recibes un error que incluye "org.lwjgl.opengl.LinuxDisplay.getAvailableDisplayModes",
-puede que necesites instalar xrandr.
+Si recibes un error que incluye "org.lwjgl.opengl.LinuxDisplay.getAvailableDisplayModes"
+en sesiones X11, puede que necesites instalar `xrandr`.
 
 == musl (Void musl) ==
 
-En musl, LWJGL 3.3.1 puede fallar debido a diferencias en el enlazado con glibc.
-Si el juego crashea al lanzar ciertas versiones:
+En musl, ciertas versiones de LWJGL 3.3.x pueden fallar si usan binarios
+enlazados contra glibc. Si el juego falla al iniciar:
 
 1. Haz clic derecho en la instancia y selecciona "Editar".
 2. Ve a la pestaña "Versiones" y selecciona LWJGL en la lista.
-3. Haz clic en "Set version" a la derecha y elige la versión 3.2.2.
+3. Haz clic en "Set version" a la derecha y prueba otra versión compatible.
 
 == Ely.by ==
 
 Para iniciar sesión con Ely.by:
-1. Ve a Ajustes → Cuentas → Añadir cuenta Ely.by
+1. Ve a Ajustes -> Cuentas -> Añadir cuenta Ely.by
 2. Se abrirá el navegador para autenticación OAuth2 segura.
 3. Nunca se comparten tus credenciales con el lanzador.
