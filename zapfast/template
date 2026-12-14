@@ -1,6 +1,6 @@
 # Template file for 'zapfast'
 pkgname=zapfast
-version=0.21.3
+version=0.22.1
 revision=1
 archs="x86_64* aarch64*"
 build_style=cargo
@@ -17,7 +17,7 @@ license="MIT, GPL-2.0-only"
 homepage="https://zapfast.rocks"
 changelog="https://github.com/crmne/zapfast/releases"
 distfiles="https://github.com/crmne/zapfast/archive/v${version}.tar.gz"
-checksum=20f0a2cb1d05f910f0a3f5b8db15dfe65c8d50cb7d208fd7bb4cbf0fa8029d71
+checksum=d10257cf130d963c86095383bb97ead30290a4ca0df59b15e38e93d9d2dd75e9
 provides="fastsapp-${version}_${revision}"
 replaces="fastsapp>=0"
 

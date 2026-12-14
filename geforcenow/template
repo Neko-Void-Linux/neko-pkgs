@@ -1,7 +1,7 @@
 # Template file for 'geforcenow'
 pkgname=geforcenow
 version=2.0.89.141
-revision=2
+revision=3
 archs="x86_64"
 build_style=fetch
 hostmakedepends="ostree"
@@ -17,7 +17,7 @@ homepage="https://www.nvidia.com/en-us/geforce-now/"
 _site="https://international.download.nvidia.com/GFNLinux/flatpak"
 _repo="${_site}/geforcenow_repo"
 _ref="app/com.nvidia.geforcenow/x86_64/master"
-_commit=5a43907ba03d2f6b7e211fe895c50b14f8ae82e98c0dd1132b3cf0726dbb243c
+_commit=2d6980eccd345013b51cd833f377f02f5f86e8408639fd0c50db33c96989d913
 replaces="geforcenow-bin>=0"
 provides="geforcenow-bin-${version}_${revision}"
 nostrip=yes

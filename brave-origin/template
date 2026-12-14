@@ -1,7 +1,7 @@
 # Template file for 'brave-origin'
 pkgname=brave-origin
-version=1.100.59
-revision=2
+version=1.101.63
+revision=1
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="unzip"
@@ -13,7 +13,7 @@ maintainer="datfooldive <datfooldive@gmail.com>"
 license="MPL-2.0"
 homepage="https://brave.com"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin-${version}-linux-amd64.zip"
-checksum=1b07d2dca20d8bc49dc00c9f22e8b9138feb71ca12b450cf8607f7d6497e9ad7
+checksum=b7548bab2bc0d191f11d6e5d6623e2005d35d21db791c4c851ae00815331941e
 provides="brave-origin-bin-${version}_${revision}"
 replaces="brave-origin-bin>=0"
 nostrip=yes

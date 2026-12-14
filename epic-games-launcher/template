@@ -12,7 +12,7 @@ maintainer="JavierC <SrDicov@gmail.com>"
 license="custom:Proprietary"
 homepage="https://launcher.epicgames.com"
 distfiles="${_download}>${pkgname}-${version}.x86_64.deb"
-checksum=2e71dee1dfa02bdac99ab183269b539179bfe1ba38e79ac5e224bf65da20f3ef
+checksum=a136a88c211427a31195cfe50b817998bd5a919959ae650f2f55a1c88d2da856
 nostrip=yes
 noshlibprovides=yes
 provides="epic-games-launcher-bin-${version}_${revision}"
@@ -20,9 +20,13 @@ conflicts="epic-games-launcher-bin>=0"
 replaces="epic-games-launcher-bin>=0"
 
 do_extract() {
-    ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/${pkgname}-${version}.x86_64.deb" data.tar.xz
-    tar -xJf data.tar.xz -C "${wrksrc}"
-    rm -f data.tar.xz
+	local deb data_tar
+	deb="${XBPS_SRCDISTDIR}/${pkgname}-${version}/${pkgname}-${version}"
+	deb+=".x86_64.deb"
+	data_tar=$(ar t "${deb}" | grep '^data\.tar\.' | head -n1)
+	ar x "${deb}" "${data_tar}"
+	tar -xf "${data_tar}" -C "${wrksrc}"
+	rm -f "${data_tar}"
 }
 
 do_install() {

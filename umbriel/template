@@ -1,11 +1,11 @@
 # Template file for 'umbriel'
 pkgname=umbriel
 version=0.1.0
-revision=16
-_commit=e0173cc5da2848723ce0e3146b00e2c93ddb21e1
+revision=18
+_commit=1fe24c1f099e033c2f43f2c97ae8c0adeb1938bd
 archs="x86_64*"
 build_style=meson
-configure_args="-Dtests=disabled -Dharness=disabled -Dtracy=disabled -Dlocaled=disabled"
+configure_args="-Dtests=disabled -Dharness=disabled -Dtracy=disabled -Dinit=none"
 hostmakedepends="pkg-config wayland-devel"
 makedepends="cairo-devel eudev-libudev-devel jemalloc-devel json-c++ lcms2-devel
  libdisplay-info-devel libdrm-devel libei-devel libinput-devel libxcb-devel
@@ -17,12 +17,12 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/umbriel"
 distfiles="https://github.com/noctalia-dev/umbriel/archive/${_commit}.tar.gz>${pkgname}-${_commit}.tar.gz"
-checksum=80c7436a5e50733dd8b08ec391a0466dcdba7a802847078a31d9baf2b23858b0
+checksum=13eaa532dbbae0f6bc4675811f02e6b38d7ccb20229809a90bfdb0800d081c0d
 
 post_patch() {
 	vsed -i "s|'VCS_TAG', 'unknown'|'VCS_TAG', '${_commit:0:7}'|" \
 		meson.build
-	vsed -i 's/git_program[.]found[(][)]/false/' \
+	vsed -i 's/git_program[.]found[(][)]/false/g' \
 		meson.build
 }
 

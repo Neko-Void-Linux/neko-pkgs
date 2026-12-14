@@ -1,16 +1,16 @@
 # Template file for 'lxqt-clip'
 pkgname=lxqt-clip
 version=2.5.0
-revision=1
+revision=2
 build_style=cmake
 configure_args="-DWaylandScanner_EXECUTABLE=/usr/bin/wayland-scanner"
-hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland perl wayland-devel"
+hostmakedepends="pkg-config lxqt-build-tools qt6-base qt6-tools qt6-wayland
+ perl wayland-devel"
 makedepends="qt6-base-devel qt6-base-private-devel qt6-wayland-devel
-qt6-tools-devel libqtxdg-devel kf6-kguiaddons-devel liblxqt-devel libX11-devel"
-depends="liblxqt qt6-base kf6-kguiaddons qt6-tools libX11"
+ qt6-tools-devel libqtxdg-devel kf6-kguiaddons-devel liblxqt-devel libX11-devel"
 short_desc="LXQt clipboard utility"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
 license="GPL-2.0-or-later"
 homepage="https://lxqt-project.org"
-distfiles="https://github.com/lxqt/lxqt-clip/releases/download/2.5.0/lxqt-clip-2.5.0.tar.xz"
+distfiles="https://github.com/lxqt/lxqt-clip/releases/download/${version}/lxqt-clip-${version}.tar.xz"
 checksum=01c51153f66d4059253330f4bde134c5b42223339f059ed45733b50bc4b4f87f

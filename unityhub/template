@@ -1,6 +1,6 @@
 # Template file for 'unityhub'
 pkgname=unityhub
-version=4.0.2
+version=4.0.3
 revision=1
 archs="x86_64"
 hostmakedepends="tar zstd xz"
@@ -12,7 +12,7 @@ maintainer="Javierc <javiercyt@atomicmail.io>"
 license="custom:Unity Terms of Service"
 homepage="https://unity.com/hub"
 distfiles="https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-amd64.deb>unityhub-${version}.deb"
-checksum=ce784d80cce5117b387c96310d3322327a54d5e6fc4dba1c1874f179d341082c
+checksum=82715af6df49e75053b5b6755b3a67b118138ceba0fe5dbe5b19de842de975fc
 provides="unityhub-bin-${version}_${revision}"
 replaces="unityhub-bin>=0"
 noshlibprovides=yes

@@ -1,6 +1,6 @@
 # Template file for 'gpu-screen-recorder-ui-nk'
 pkgname=gpu-screen-recorder-ui-nk
-version=2.0.0
+version=2.0.3
 revision=1
 build_style=meson
 configure_args="-Dcapabilities=false"
@@ -17,15 +17,6 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="GPL-3.0-only, OFL-1.1, CC-BY-SA-3.0, CC0-1.0, CC-BY-4.0"
 homepage="https://git.dec05eba.com/gpu-screen-recorder-ui/about"
 distfiles="https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.${version}.tar.gz"
-checksum=495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54
+checksum=cf7f7097091cb6cbe8c8493e9a69ba1e94d87544f43ce465c9a03c4cacca2a2f
 provides="gpu-screen-recorder-ui-${version}_${revision}"
 replaces="gpu-screen-recorder-ui>=0"
-
-pre_configure() {
-	vsed -i -e \
-		"s|join_paths.*, 'tools'.*|'/usr/libexec/gsr-ui',|g" \
-		tools/gsr-video-*/meson.build
-	local _dst='"/usr/libexec/gsr-ui/gsr-video-'
-	vsed -i -e "s|[^ (=\"]*resources_path . \"tools/gsr-video-|${_dst}|g" \
-		src/Overlay.cpp
-}

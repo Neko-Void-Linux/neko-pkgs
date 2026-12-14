@@ -1,6 +1,6 @@
 # Template file for 'cinnabar'
 pkgname=cinnabar
-version=0.2.1
+version=0.3.5
 revision=1
 archs="x86_64"
 build_style=fetch
@@ -11,7 +11,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="custom:PolyForm-Noncommercial-1.0.0"
 homepage="https://cinnabar.gg"
 distfiles="https://github.com/cinnabar-mc/cinnabar/releases/download/v${version}/Cinnabar-x86_64.AppImage"
-checksum=0a042102e8f11dc648ba9d251757e3bd06c143dbef085423296b768d7ab1d136
+checksum=35400136aa9c819c49aa42c9977f8ef0b400994796fb9427afd535a83943bd6d
 provides="cinnabar-bin-${version}_${revision}"
 replaces="cinnabar-bin>=0"
 nostrip=yes
@@ -35,8 +35,9 @@ post_extract() {
 do_install() {
 	vbin usr/bin/cinnabar
 	vbin usr/bin/bedrock-core
-	vbin usr/bin/bedrock-local-server
 	vbin usr/bin/cinnabar-cxb
+	vbin usr/bin/cinnabar-updater
+	vbin usr/bin/shaderpack-worker
 	vinstall cinnabar.desktop 644 usr/share/applications
 	vinstall cinnabar.png 644 usr/share/pixmaps cinnabar.png
 	vmkdir usr/share

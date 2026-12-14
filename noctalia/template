@@ -1,8 +1,8 @@
 # Template file for 'noctalia'
 pkgname=noctalia
 version=5.60.0
-revision=2
-_commit=86875eb8ec8715f5cc61216bd4f3830edc25f8f9
+revision=3
+_commit=987042a35810229a17ace9635b3769720cbb510f
 build_style=meson
 configure_args="-Dnative_optimizations=false -Db_sanitize=none"
 hostmakedepends="pkg-config cmake wayland-devel wayland-protocols"
@@ -17,7 +17,7 @@ maintainer="JavierC <javiercyt@atomicmail.io>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/noctalia"
 distfiles="https://github.com/Neko-Void-Linux/noctalia/archive/${_commit}.tar.gz"
-checksum=beb9b58899293499aacff1824259317f9445e4d6e70867cdb005c6f963dc4950
+checksum=b5b4d81083255c91182d78e8e947824223b882e1ee1015830ecec04b696e90b9
 
 post_patch() {
 	vsed -i meson.build -e 's/git_program.found()/false/'

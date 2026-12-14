@@ -1,6 +1,6 @@
 # Template file for 'trinity-launcher'
 pkgname=trinity-launcher
-version=20261116
+version=20261212
 revision=1
 archs="x86_64*"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="BSD-3-Clause"
 homepage="https://github.com/Trinity-LA/Trinity-Launcher"
 distfiles="https://github.com/Trinity-LA/Trinity-Launcher/releases/download/latest/Trinity_Launcher-x86_64.AppImage"
-checksum=524ba69e32efaaaf75cb135e790621c344fa1c9620bf6b48bbb4d508c8027d33
+checksum=c28e0e42e327571c1db92dd32c59a4febf18f8851cc5f4bbda717c5f4af96ecb
 replaces="trinity-launcher-ap>=0 trinity-launcher-app>=0"
 provides="trinity-launcher-ap-${version}_${revision} trinity-launcher-app-${version}_${revision}"
 nostrip=yes
