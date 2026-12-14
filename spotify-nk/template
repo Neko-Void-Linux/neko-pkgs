@@ -1,9 +1,9 @@
 # Template file for 'spotify-nk'
 pkgname=spotify-nk
-version=1.3.8.620
+version=1.3.12.2781
 revision=1
 archs="x86_64"
-_subver=g39b276d5d7ac
+_subver=g1dd5c2566d12
 _site="https://repository.spotify.com/pool/non-free/s/spotify-client"
 create_wrksrc=yes
 hostmakedepends="bsdtar"
@@ -13,7 +13,7 @@ maintainer="JavierC <javiercplus@gmail.com>"
 license="custom:Proprietary"
 homepage="https://www.spotify.com"
 distfiles="${_site}/spotify-client_${version}.${_subver}_amd64.deb"
-checksum=35a0c40059c379ca6af97505918c27dffab467392da65b5e2b51273486589a77
+checksum=c93a8778219af5df4dc44220522d16b2ca187ecdeec57731cadb2cfc57ca96b8
 nostrip=yes
 noshlibprovides=yes
 provides="spotify-app-${version}_${revision} spotify-app-bin-${version}_${revision}"
