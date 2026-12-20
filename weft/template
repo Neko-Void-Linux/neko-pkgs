@@ -1,6 +1,6 @@
 # Template file for 'weft'
 pkgname=weft
-version=26.12.1
+version=26.12.2
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -13,7 +13,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="MPL-2.0"
 homepage="https://github.com/Weft-Rust/Weft"
 distfiles="https://github.com/Weft-Rust/Weft/releases/download/v${version}/Weft-${version}-linux-x64.tar.gz"
-checksum=130d5da8a5b792cf3d4b6db9178a942164eb4f51e52a6f6dfbe71f7d51cafce7
+checksum=765443023fd5e0f966aa700ce041a320747941d897c3eee2235d4784cfa14b4d
 provides="weft-bin-${version}_${revision}"
 replaces="weft-bin>=0"
 nostrip=yes

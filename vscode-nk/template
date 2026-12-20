@@ -1,7 +1,7 @@
 # Template file for 'vscode-nk'
 pkgname=vscode-nk
-version=1.150.0
-revision=2
+version=1.151.1
+revision=1
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="tar"
@@ -11,10 +11,10 @@ short_desc="Visual Studio Code (official Microsoft binary release)"
 maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="custom:Unfree"
 homepage="https://code.visualstudio.com"
-_commit=c1c08d4bc39acf595a956a93846b9cd257d466af
-_timestamp=1796795888
+_commit=5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+_timestamp=1797643138
 distfiles="https://vscode.download.prss.microsoft.com/dbazure/download/stable/${_commit}/code-stable-x64-${_timestamp}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105
+checksum=c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
 replaces="vscode-bin>=0 vscode>=0"
 provides="vscode-${version}_${revision} vscode-bin-${version}_${revision}"
 nostrip=yes
