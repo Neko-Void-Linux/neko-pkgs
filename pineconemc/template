@@ -1,7 +1,7 @@
 # Template file for 'pineconemc'
 pkgname=pineconemc
-version=11.1.2
-revision=4
+version=12.0.0
+revision=1
 archs="x86_64* aarch64*"
 build_style=cmake
 configure_args="-DLauncher_BUILD_PLATFORM=Void"
@@ -15,7 +15,7 @@ license="GPL-3.0-only"
 homepage="https://pineconemc.ru"
 changelog="https://github.com/ElyPrismLauncher/Launcher/releases"
 distfiles="https://github.com/ElyPrismLauncher/Launcher/releases/download/${version}/PineconeMC-${version}.tar.gz"
-checksum=37fc004c93656e89bc8df93fe6d49f1cf90f2b6ebbbae1ffabeb92c970aa7a56
+checksum=736ffa31fe8c5e4f5c2ee8fd9130fa20d7dc02f828593b0c5f449f41d9d8f4c1
 provides="PineconeMC-${version}_${revision}
  elyprismlauncher-${version}_${revision}
  pineconemc-bin-${version}_${revision}"

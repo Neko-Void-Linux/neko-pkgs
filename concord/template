@@ -1,6 +1,6 @@
 # Template file for 'concord'
 pkgname=concord
-version=2.7.4
+version=2.8.0
 revision=1
 build_style=cargo
 configure_args="--config profile.release.lto=\"thin\" --config
@@ -14,7 +14,7 @@ license="GPL-3.0-only"
 homepage="https://github.com/chojs23/concord"
 changelog="https://github.com/chojs23/concord/releases"
 distfiles="https://github.com/chojs23/concord/archive/refs/tags/v${version}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=db2704b73e56d081f73444dc7e340601b8466740f872cf68c126168fb16119fb
+checksum=c9636dcfb8b6d1bad43ef3b24442fcd1d8d2ce39a2cb9cad49ac2a98b0da6816
 
 post_install() {
 	vdoc README.md

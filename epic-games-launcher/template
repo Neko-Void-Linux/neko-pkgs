@@ -1,6 +1,6 @@
 # Template file for 'epic-games-launcher'
 pkgname=epic-games-launcher
-version=0.134.0
+version=0.139.0
 revision=1
 archs="x86_64"
 _download="https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb"
@@ -12,7 +12,7 @@ maintainer="JavierC <SrDicov@gmail.com>"
 license="custom:Proprietary"
 homepage="https://launcher.epicgames.com"
 distfiles="${_download}>${pkgname}-${version}.x86_64.deb"
-checksum=a136a88c211427a31195cfe50b817998bd5a919959ae650f2f55a1c88d2da856
+checksum=f69906bb4bbad3301e877dbc159e3f0b07d5d12bc5791573b4d997c7da81c973
 nostrip=yes
 noshlibprovides=yes
 provides="epic-games-launcher-bin-${version}_${revision}"

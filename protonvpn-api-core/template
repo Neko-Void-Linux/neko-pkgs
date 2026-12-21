@@ -1,6 +1,6 @@
 # Template file for 'protonvpn-api-core'
 pkgname=protonvpn-api-core
-version=6.3.0
+version=7.0.0
 revision=1
 archs="x86_64*"
 create_wrksrc=yes
@@ -21,7 +21,7 @@ _protun_version=2.2.1
 distfiles="https://github.com/ProtonVPN/python-proton-vpn-api-core/archive/refs/tags/v${version}.tar.gz
  https://github.com/ProtonVPN/protun/archive/refs/tags/v${_protun_version}.tar.gz"
 checksum="
- 49ee1c47d8b60e90220086e29105ef99a5d1e94e401ef87b7ecc2aa50a70703a
+ 0114743a62766c64b3451245cc257930ac561dd54dd1a08e4c9a354be9ca2be0
  4bf7eab3255332ffd97e1906a79d048fddb0d1bc40b6caefb899de9106e322cc"
 
 pre_build() {

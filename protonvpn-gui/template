@@ -1,6 +1,6 @@
 # Template file for 'protonvpn-gui'
 pkgname=protonvpn-gui
-version=4.21.0
+version=4.22.0
 revision=1
 archs="x86_64*"
 build_style=python3-module
@@ -14,7 +14,7 @@ maintainer="Voiders <repo@voiders.dev>"
 license="GPL-3.0-or-later"
 homepage="https://protonvpn.com"
 distfiles="https://github.com/ProtonVPN/proton-vpn-gtk-app/archive/refs/tags/v${version}.tar.gz"
-checksum=77cadc446e35858c63b5404d23f82ad7956ecdd4a398a479d023d56f46e1f73f
+checksum=4c6dac41b588b7fdac43178c30b087e573beac2e9e3dd063de53e774c004d78c
 
 post_install() {
 	vinstall rpmbuild/SOURCES/proton.vpn.app.gtk.desktop 644 usr/share/applications

@@ -1,6 +1,6 @@
 # Template file for 'faugus-launcher'
 pkgname=faugus-launcher
-version=2.6.4
+version=2.6.6
 revision=1
 build_style=meson
 hostmakedepends="pkg-config python3 gettext glib-devel desktop-file-utils
@@ -15,7 +15,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="MIT"
 homepage="https://github.com/Faugus/faugus-launcher"
 distfiles="https://github.com/Faugus/faugus-launcher/archive/refs/tags/${version}.tar.gz"
-checksum=fa05809a88d9770bb6687d81f2873dcd9d10755ae9346f2ba29df0c48bd67c8a
+checksum=f8bc864a54d52475def62419d6dc7509c0808d32a936878852dc0c44d2f7d939
 
 post_install() {
 	vlicense LICENSE

@@ -1,6 +1,6 @@
 # Template file for 'librewolf'
 pkgname=librewolf
-version=162.0
+version=162.0.1
 revision=1
 archs="x86_64"
 depends="desktop-file-utils hicolor-icon-theme ca-certificates ffmpeg
@@ -11,7 +11,7 @@ license="MPL-2.0"
 homepage="https://librewolf.net"
 changelog="https://librewolf.dev/librewolf/bsys6/releases"
 distfiles="https://dl.librewolf.net/librewolf/${version}-1/librewolf-${version}-1-linux-x86_64-package.tar.xz"
-checksum=ad4f4eacec638b978f1b664bfe20557b9f5126ba3cdf24c39b06f67963c2d4b5
+checksum=029657261048900c53d2fa7e90fcf093f746a1966e103e686949afd493dc60e7
 provides="librewolf-bin-${version}_${revision}"
 noshlibprovides=yes
 replaces="librewolf-bin>=0"

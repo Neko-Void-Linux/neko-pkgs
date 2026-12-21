@@ -1,7 +1,7 @@
 # Template file for 'zls-nk'
 pkgname=zls-nk
-version=0.17.0
-revision=10
+version=0.17.1
+revision=1
 archs="x86_64*"
 hostmakedepends="zig-nk git"
 short_desc="Non-official implementation of Language Server Protocol for Zig"

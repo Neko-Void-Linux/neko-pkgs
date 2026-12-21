@@ -1,8 +1,8 @@
 # Template file for 'umbriel'
 pkgname=umbriel
 version=0.1.0
-revision=18
-_commit=1fe24c1f099e033c2f43f2c97ae8c0adeb1938bd
+revision=19
+_commit=6162a356596eb4be2cfe2653b65f1cc639977208
 archs="x86_64*"
 build_style=meson
 configure_args="-Dtests=disabled -Dharness=disabled -Dtracy=disabled -Dinit=none"
@@ -17,7 +17,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/umbriel"
 distfiles="https://github.com/noctalia-dev/umbriel/archive/${_commit}.tar.gz>${pkgname}-${_commit}.tar.gz"
-checksum=13eaa532dbbae0f6bc4675811f02e6b38d7ccb20229809a90bfdb0800d081c0d
+checksum=8fba3230e20b1b063ae1ffc90243826a06a883e9f084bd7d765b133fb6d3ed9b
 
 post_patch() {
 	vsed -i "s|'VCS_TAG', 'unknown'|'VCS_TAG', '${_commit:0:7}'|" \

@@ -1,6 +1,6 @@
 # Template file for 'protonmail-bridge'
 pkgname=protonmail-bridge
-version=3.27.2
+version=3.27.3
 revision=1
 archs="x86_64*"
 hostmakedepends="go pkg-config cmake ninja protobuf"
@@ -15,7 +15,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/ProtonMail/proton-bridge"
 changelog="https://raw.githubusercontent.com/ProtonMail/proton-bridge/master/Changelog.md"
 distfiles="https://github.com/ProtonMail/proton-bridge/archive/refs/tags/v${version}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=720ced16f25b6f92758f2117edc9ccd7511c66202097ba6b1630ab29d6b097b6
+checksum=f7e8b7201f4903e20360505f1c24781e919082e1b1ae4ce11fff85346a4bcd3f
 
 do_build() {
 	export GO111MODULE=on CGO_ENABLED=1
