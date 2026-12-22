@@ -1,6 +1,6 @@
 # Template file for 'antigravity'
 pkgname=antigravity
-version=2.42.0
+version=2.43.0
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -12,10 +12,10 @@ short_desc="Antigravity Hub (AI Agent IDE)"
 maintainer="SrDicov <SrDicov@gmail.com>"
 license="custom:Proprietary"
 homepage="https://antigravity.ai"
-_buildid=6194469217894400
+_buildid=5263520628080640
 _site="https://storage.googleapis.com/antigravity-public/antigravity-hub"
 distfiles="${_site}/${version}-${_buildid}/linux-x64/Antigravity.tar.gz"
-checksum=3d676365baf5620584ddd81e14f25b62d6886f8dd75305ec06d2827cbf8987b2
+checksum=33bbb3033bc1eb97157d122200b7a6bfdf0b5fc50e0e55c5a3eca4b197f3b1f6
 replaces="antigravity-bin>=0"
 provides="antigravity-bin-${version}_${revision}"
 nostrip=yes
