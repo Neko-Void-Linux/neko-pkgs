@@ -1,6 +1,6 @@
 # Template file for 'lsfg-vk'
 pkgname=lsfg-vk
-version=2026.2.0.0
+version=2026.2.1.0
 revision=1
 _ver="${version#2026.}"
 build_style=cmake
@@ -17,7 +17,7 @@ license="GPL-3.0-only"
 homepage="https://lsfg-vk.dev"
 changelog="https://git.lsfg-vk.dev/lsfg-vk/log/"
 distfiles="https://git.lsfg-vk.dev/lsfg-vk/snapshot/lsfg-vk-${_ver}.tar.xz"
-checksum=abb688feac00d50f9e59dabb2476998bc1d3f0290fb971407d49cba26dd44b3b
+checksum=f07c82b2bb58c65c0e4053529f430de44bd1c3f46f5915d82f38797ea5aff784
 create_wrksrc=yes
 build_wrksrc="lsfg-vk-${_ver}"
 noshlibprovides=yes
