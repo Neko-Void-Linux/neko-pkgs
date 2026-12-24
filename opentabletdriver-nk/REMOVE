@@ -1,0 +1,12 @@
+case "$ACTION" in
+pre)
+	if [ -e /var/service/opentabletdriver ]; then
+		sv down opentabletdriver 2>/dev/null || true
+	fi
+	;;
+post)
+	rm -f /etc/modprobe.d/blacklist-letsketch.conf /etc/udev/rules.d/71-letsketch.rules
+	udevadm control --reload-rules 2>/dev/null || true
+	udevadm trigger --subsystem-match=hidraw --subsystem-match=usb 2>/dev/null || true
+	;;
+esac
