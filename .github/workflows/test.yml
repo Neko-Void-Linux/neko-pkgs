@@ -73,8 +73,9 @@ jobs:
       - name: Compress packages for artifact
         run: |
           cd /tmp/void-packages/hostdir/binpkgs
-          VERSION=$(date +"%Y%m%d")
-          tar -czvf /tmp/${{ github.event.inputs.package_name }}-$VERSION.tar.gz .
+          VERSION="$(date +%Y%m%d)"
+          PKG_NAME="$(printf '%s' "${{ github.event.inputs.package_name }}" | tr -d '[:space:]')"
+          tar -czf "/tmp/${PKG_NAME}-${VERSION}.tar.gz" .
 
       - name: Upload artifact to GitHub
         uses: actions/upload-artifact@v4
