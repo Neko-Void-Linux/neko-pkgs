@@ -1,7 +1,7 @@
 # Template file for 'opentabletdriver-nk'
 pkgname=opentabletdriver-nk
 version=0.6.7
-revision=2
+revision=3
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="curl tar"
@@ -13,12 +13,13 @@ homepage="https://opentabletdriver.net"
 nostrip=yes
 nodebug=yes
 wrksrc="${pkgname}-${version}"
-do_fetch(){
+
+do_fetch() {
 	mkdir -p "${wrksrc}"
 	curl -fsSL "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/opentabletdriver-${version}_linux-x64_simple.tar.gz" | tar xzf - -C "${wrksrc}"
 }
 
-do_install(){
+do_install() {
 	vmkdir usr/lib/opentabletdriver
 	vcopy opentabletdriver-Simple/bin/* usr/lib/opentabletdriver
 
@@ -27,4 +28,6 @@ do_install(){
 	vmkdir usr/bin
 	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.UX.Gtk "${DESTDIR}/usr/bin/otd-ux"
 	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.Daemon "${DESTDIR}/usr/bin/otd-daemon"
+
+	vsv opentabletdriver
 }
