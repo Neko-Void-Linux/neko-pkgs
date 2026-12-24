@@ -1,0 +1,50 @@
+#!/bin/sh
+
+while :; do
+    FOUND=0
+
+    # Buscar el primer proceso con DISPLAY o WAYLAND_DISPLAY de un usuario normal (UID >= 1000)
+    for PID in $(ps -eo pid,uid --no-headers | awk '$2 >= 1000 {print $1}'); do
+        ENV_FILE="/proc/$PID/environ"
+        [ -r "$ENV_FILE" ] || continue
+
+        ENV="$(tr '\0' '\n' < "$ENV_FILE" 2>/dev/null)"
+        DISPLAY_VALUE="$(printf '%s\n' "$ENV" | sed -n 's/^DISPLAY=//p' | head -n 1)"
+        WAYLAND_VALUE="$(printf '%s\n' "$ENV" | sed -n 's/^WAYLAND_DISPLAY=//p' | head -n 1)"
+
+        if [ -n "$DISPLAY_VALUE" ] || [ -n "$WAYLAND_VALUE" ]; then
+            USER_UID="$(ps -o uid= -p "$PID" | tr -d ' ')"
+            USER_NAME="$(id -un "$USER_UID" 2>/dev/null)"
+            USER_HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)"
+
+            [ -n "$USER_NAME" ] || continue
+
+            export HOME="$USER_HOME"
+            export USER="$USER_NAME"
+            export LOGNAME="$USER_NAME"
+            export XDG_RUNTIME_DIR="/run/user/$USER_UID"
+            export PATH="$USER_HOME/.dotnet:/usr/local/bin:/usr/bin:/bin"
+            export DOTNET_ROOT="$USER_HOME/.dotnet"
+
+            [ -n "$DISPLAY_VALUE" ] && export DISPLAY="$DISPLAY_VALUE"
+            [ -n "$WAYLAND_VALUE" ] && export WAYLAND_DISPLAY="$WAYLAND_VALUE"
+
+            XAUTHORITY_VALUE="$(printf '%s\n' "$ENV" | sed -n 's/^XAUTHORITY=//p' | head -n 1)"
+            DBUS_VALUE="$(printf '%s\n' "$ENV" | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p' | head -n 1)"
+            XDG_SESSION_TYPE_VALUE="$(printf '%s\n' "$ENV" | sed -n 's/^XDG_SESSION_TYPE=//p' | head -n 1)"
+
+            [ -n "$XAUTHORITY_VALUE" ] && export XAUTHORITY="$XAUTHORITY_VALUE"
+            [ -n "$DBUS_VALUE" ] && export DBUS_SESSION_BUS_ADDRESS="$DBUS_VALUE"
+            [ -n "$XDG_SESSION_TYPE_VALUE" ] && export XDG_SESSION_TYPE="$XDG_SESSION_TYPE_VALUE"
+
+            FOUND=1
+            break
+        fi
+    done
+
+    [ "$FOUND" -eq 1 ] && break
+    sleep 2
+done
+
+cd /usr/lib/opentabletdriver || exit 1
+exec chpst -u "$USER_NAME" ./OpenTabletDriver.Daemon
