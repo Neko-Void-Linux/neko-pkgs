@@ -1,0 +1,28 @@
+# Template file for 'opentabletdriver-nk'
+pkgname=opentabletdriver-nk
+version=0.6.7
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+hostmakedepends="curl tar"
+depends="icu-libs"
+short_desc="Open source, cross-platform, user-mode tablet driver"
+maintainer="JavierC <franckey@javierc.online>"
+license="GPL-3.0-or-later"
+homepage="https://opentabletdriver.net"
+wrksrc="${pkgname}-${version}"
+do_fetch(){
+	mkdir -p "${wrksrc}"
+	curl -fsSL "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/opentabletdriver-${version}_linux-x64_simple.tar.gz" | tar xzf - -C "${wrksrc}"
+}
+
+do_install(){
+	vmkdir usr/lib/opentabletdriver
+	vcopy opentabletdriver-Simple/bin/* usr/lib/opentabletdriver
+
+	vinstall opentabletdriver-Simple/70-opentabletdriver.rules 644 usr/lib/udev/rules.d
+
+	vmkdir usr/bin
+	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.UX.Gtk "${DESTDIR}/usr/bin/otd-ux"
+	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.Daemon "${DESTDIR}/usr/bin/otd-daemon"
+}
