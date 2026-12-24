@@ -1,0 +1,13 @@
+case "$ACTION" in
+post)
+	modprobe uinput 2>/dev/null || true
+	rmmod hid_letsketch 2>/dev/null || true
+	echo "blacklist hid_letsketch" > /etc/modprobe.d/blacklist-letsketch.conf
+	cat > /etc/udev/rules.d/71-letsketch.rules <<'EOF'
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="6161", ATTRS{idProduct}=="4d15", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="6161", ATTRS{idProduct}=="4d15", MODE="0660", GROUP="input", TAG+="uaccess"
+EOF
+	udevadm control --reload-rules 2>/dev/null || true
+	udevadm trigger --subsystem-match=hidraw --subsystem-match=usb 2>/dev/null || true
+	;;
+esac
