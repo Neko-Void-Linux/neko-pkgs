@@ -1,6 +1,6 @@
 # Template file for 'windscribe-desktop'
 pkgname=windscribe-desktop
-version=2.25.8
+version=2.26.9
 revision=1
 archs="x86_64"
 build_style=fetch
@@ -9,7 +9,7 @@ maintainer="JavierC <javiercyt@atomicmail.io>"
 license="custom:proprietary"
 homepage="https://windscribe.com"
 distfiles="https://deploy.totallyacdn.com/desktop-apps/${version}/windscribe_${version}_amd64.deb"
-checksum=25890b93576c753385e549548f60dd27d270768d047d1cd2c0fa550619d0e64b
+checksum=95c9c2278abcecd5dd0370a85465927a752e4c601a562e5cb1c7a9bdbbd88a37
 provides="windscribe-desktop-bin-${version}_${revision}"
 replaces="windscribe-desktop-bin>=0"
 nopie=yes
