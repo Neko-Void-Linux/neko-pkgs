@@ -1,7 +1,7 @@
 # Template file for 'dotnet-runtime-nk'
 pkgname=dotnet-runtime-nk
 version=8.0.25
-revision=1
+revision=2
 archs="x86_64"
 wrksrc="${pkgname}-${version}"
 hostmakedepends="curl tar xz"
@@ -23,6 +23,8 @@ do_extract() {
 }
 
 do_install() {
+	vmkdir etc/dotnet
+	echo "/usr/lib/dotnet" > "${DESTDIR}/etc/dotnet/install_location"
 	vmkdir usr/lib/dotnet
 	vcopy . usr/lib/dotnet
 
