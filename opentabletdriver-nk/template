@@ -1,11 +1,11 @@
 # Template file for 'opentabletdriver-nk'
 pkgname=opentabletdriver-nk
 version=0.6.7
-revision=3
+revision=4
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="curl tar"
-depends="icu"
+depends="icu dotnet-runtime-nk"
 short_desc="Open source, cross-platform, user-mode tablet driver"
 maintainer="JavierC <franckey@javierc.online>"
 license="GPL-3.0-or-later"
