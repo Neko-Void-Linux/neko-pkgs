@@ -1,11 +1,16 @@
 # Template file for 'steam-bin'
 pkgname=steam-bin
 version=1.0.0.85
-revision=17
+revision=19
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="binutils tar xz"
-depends="binutils tar xz"
+depends="binutils tar xz desktop-file-utils hicolor-icon-theme xdg-utils zenity bubblewrap
+ libgcc-32bit libstdc++-32bit libdrm-32bit libglvnd-32bit libibus libibus-32bit vulkan-loader-32bit
+ libopenal-32bit libXrandr-32bit libnm-32bit dbus-glib libXtst libdrm
+ libpciaccess libxshmfence nss-32bit nss p11-kit p11-kit-32bit gtk+-32bit gdk-pixbuf-32bit libcurl
+ gtk+-32bit libpipewire-32bit libva-32bit libvdpau-32bit libvdpau mesa-dri mesa-dri-32bit
+ steam-udev-rules SDL2 SDL2-32bit libpulseaudio-32bit alsa-plugins-pulseaudio-32bit"
 short_desc="Digital distribution platform by Valve (sandboxed binary version)"
 maintainer="JavierC <franckey@javierc.online>"
 license="custom:Valve-EULA"
