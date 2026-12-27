@@ -1,6 +1,6 @@
 # Template file for 'cinnabar'
 pkgname=cinnabar
-version=0.4.1
+version=0.4.3
 revision=1
 archs="x86_64"
 build_style=fetch
@@ -11,7 +11,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="custom:PolyForm-Noncommercial-1.0.0"
 homepage="https://cinnabar.gg"
 distfiles="https://github.com/cinnabar-mc/cinnabar/releases/download/v${version}/Cinnabar-x86_64.AppImage"
-checksum=2cdf579903cc1e4918443e32535c2d71d846168e97ae2116ee6d578de4df5395
+checksum=28eb55e4083231d81deb1e384d9cd89c85bfa3f5b1d3be4ab5d480ea88d96027
 provides="cinnabar-bin-${version}_${revision}"
 replaces="cinnabar-bin>=0"
 nostrip=yes
