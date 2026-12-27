@@ -1,13 +1,13 @@
 # Template file for 'steam-bin'
 pkgname=steam-bin
 version=1.0.0.85
-revision=16
+revision=17
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="binutils tar xz"
 depends="binutils tar xz"
 short_desc="Digital distribution platform by Valve (sandboxed binary version)"
-maintainer="Orphaned <orphan@voidlinux.org>"
+maintainer="JavierC <franckey@javierc.online>"
 license="custom:Valve-EULA"
 homepage="https://store.steampowered.com/about/"
 changelog="https://codeberg.org/Neko-Void/STEAM-ALT-VOID/releases"
