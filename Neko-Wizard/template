@@ -1,8 +1,8 @@
 # Template file for 'Neko-Wizard'
 pkgname=Neko-Wizard
 version=9.0.27
-revision=2
-_commit="908dc43e81aa1a3a206455a7d407eb042af9942e"
+revision=3
+_commit=7342b573d764439a1485f0ae7cb9422dfddef7bd
 build_style=meson
 hostmakedepends="pkg-config meson ninja cmake"
 makedepends="gtk4-devel"
@@ -11,7 +11,7 @@ maintainer="JavierC <javiercyt@atomicmail.io>"
 license="WTFPL"
 homepage="https://github.com/Neko-Void-Linux/Neko-Wizard"
 distfiles="https://github.com/Neko-Void-Linux/Neko-Wizard/archive/${_commit}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum="6d69b68c0d8ae2b06803a10bb80b70a3dea0fd3d1704219c5719d5e1531042b6"
+checksum=67fe1614417c93c219cf25dae033ac00b454e77b246592e86e112992bb85c6f1
 
 do_extract() {
 	vsrcextract --strip-components=1 ${pkgname}-${version}.tar.gz
