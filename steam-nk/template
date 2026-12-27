@@ -1,13 +1,13 @@
 # Template file for 'steam-nk'
 pkgname=steam-nk
 version=1.0.0.85
-revision=17
+revision=18
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="binutils tar xz"
 depends="binutils tar xz"
 short_desc="Digital distribution platform by Valve (sandboxed binary version)"
-maintainer="Orphaned <orphan@voidlinux.org>"
+maintainer="JavierC <franckey@javierc.online>"
 license="custom:Valve-EULA"
 homepage="https://store.steampowered.com/about/"
 changelog="https://codeberg.org/Neko-Void/STEAM-ALT-VOID/releases"
@@ -28,7 +28,7 @@ do_install() {
 	vcopy usr/lib/steam/* usr/lib/steam
 
 	vmkdir usr/bin
-	vcopy "${FILESDIR}/steam" usr/bin
+	vinstall "${FILESDIR}/steam" 755 usr/bin
 
 	vmkdir usr/share
 	for dir in applications doc icons man metainfo pixmaps; do
