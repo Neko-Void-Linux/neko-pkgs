@@ -1,15 +1,15 @@
 # Template file for 'neko-backgrounds'
 pkgname=neko-backgrounds
 version=7.2
-revision=8
-_commit=b1c754bd6c5924fcbece56a4424846f3bb294ce4
+revision=10
+_commit=a957e24481d3164185d38ec0f0f02b22182d1772
 create_wrksrc=yes
 short_desc="Colección de fondos de pantalla Neko"
 maintainer="JavierC <javiercyt@atomicmail.io>"
-license="GPL-3.0-or-later"
+license="CC BY 4.0"
 homepage="https://github.com/Neko-Void-Linux/neko-backgrounds"
 distfiles="https://github.com/Neko-Void-Linux/neko-backgrounds/archive/${_commit}.tar.gz>${pkgname}-${_commit}.tar.gz"
-checksum=3dbc16e9270732e2921f6f72e46afd4a2086f5603176fa22e926d4a4f115c624
+checksum=76a83311a2d2655f0743920d240a65f50dff75bbea529a612068b2064da45595
 
 do_build() {
 	mkdir -p usr/share/wallpapers
