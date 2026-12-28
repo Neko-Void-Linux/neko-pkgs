@@ -10,7 +10,7 @@ short_desc="Wizard Post Install for NEKO VOID"
 maintainer="JavierC <javiercyt@atomicmail.io>"
 license="WTFPL"
 homepage="https://github.com/Neko-Void-Linux/Neko-Wizard"
-distfiles="https://github.com/Neko-Void-Linux/Neko-Wizard/archive/${_commit}.tar.gz"
+distfiles="https://github.com/Neko-Void-Linux/Neko-Wizard/archive/0180c1c29ec9a846e8b19a6677b95dc083af6203.tar.gz>${pkgname}-${version}.tar.gz"
 checksum=2cb7d995cc89daa82205c844fe180c676ed3f5f8ddeaaeab6ff84ddcb7a4a596
 
 do_extract() {
