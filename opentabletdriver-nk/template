@@ -1,7 +1,7 @@
 # Template file for 'opentabletdriver-nk'
 pkgname=opentabletdriver-nk
 version=0.6.7
-revision=4
+revision=6
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="curl tar"
@@ -21,13 +21,16 @@ do_fetch() {
 
 do_install() {
 	vmkdir usr/lib/opentabletdriver
-	vcopy opentabletdriver-Simple/bin/* usr/lib/opentabletdriver
+	vcopy "opentabletdriver-Simple/bin/*" usr/lib/opentabletdriver
 
 	vinstall opentabletdriver-Simple/70-opentabletdriver.rules 644 usr/lib/udev/rules.d
+	vinstall ${FILESDIR}/71-letsketch.rules 644 usr/lib/udev/rules.d
+	vinstall ${FILESDIR}/blacklist-letsketch.conf 644 usr/lib/modprobe.d
+	vinstall ${FILESDIR}/uinput.conf 644 usr/lib/modules-load.d
 
 	vmkdir usr/bin
-	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.UX.Gtk "${DESTDIR}/usr/bin/otd-ux"
-	ln -sf /usr/lib/opentabletdriver/OpenTabletDriver.Daemon "${DESTDIR}/usr/bin/otd-daemon"
+	ln -sf ../lib/opentabletdriver/OpenTabletDriver.UX.Gtk "${DESTDIR}/usr/bin/otd-ux"
+	ln -sf ../lib/opentabletdriver/OpenTabletDriver.Daemon "${DESTDIR}/usr/bin/otd-daemon"
 
 	vsv opentabletdriver
 }
