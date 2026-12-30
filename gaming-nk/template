@@ -23,7 +23,6 @@ mesa-dri
 mesa-dri-32bit
 nss
 nss-32bit
-steam-devices
 vulkan-loader
 vulkan-loader-32bit"
 short_desc="Neko Void Gaming Meta Package"
