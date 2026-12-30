@@ -1,0 +1,15 @@
+case "$ACTION" in
+post)
+	rm -f /etc/modprobe.d/blacklist-letsketch.conf
+	rm -f /etc/udev/rules.d/71-letsketch.rules
+
+	for mod in hid_letsketch hid_uclogic hid_digimend_uclogic wacom; do
+		modprobe -r "$mod" 2>/dev/null || true
+	done
+	modprobe uinput 2>/dev/null || true
+
+	udevadm control --reload-rules 2>/dev/null || true
+	udevadm trigger --subsystem-match=hidraw --subsystem-match=usb 2>/dev/null || true
+	udevadm trigger --sysname-match=uinput 2>/dev/null || true
+	;;
+esac

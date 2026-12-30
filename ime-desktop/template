@@ -1,6 +1,6 @@
 # Template file for 'ime-desktop'
 pkgname=ime-desktop
-version=7.4.5
+version=7.5.3
 revision=1
 archs="x86_64"
 depends="alsa-lib ca-certificates dbus hicolor-icon-theme libglvnd libX11
@@ -14,7 +14,7 @@ maintainer="SrDicov <SrDicov@gmail.com>"
 license="custom:Proprietary"
 homepage="https://imem.me/"
 distfiles="https://imem.app/download/desktop/linux>iMe_Desktop_Linux-${version}.tar.xz"
-checksum=7aa57299b09c21abc6e32a55df57a98d122e486d1dffef915d7a717c8f8b20a9
+checksum=7e7820d0cd806b1c6f59455c85f0b57802ef1f9f6ed7dce56e42302b3e023821
 nostrip=yes
 nopie=yes
 noshlibprovides=yes

@@ -1,0 +1,29 @@
+#!/bin/sh
+exec 2>&1
+while :; do
+    for PID in $(ps -eo pid=,uid= | awk '$2 >= 1000 && $2 < 65534 {print $1}'); do
+        [ -r "/proc/$PID/environ" ] || continue
+        ENV="$(tr '\0' '\n' < "/proc/$PID/environ" 2>/dev/null)"
+
+        printf '%s\n' "$ENV" | grep -qE '^(WAYLAND_)?DISPLAY=.' || continue
+
+        USER_UID="$(ps -o uid= -p "$PID" | tr -d ' ')"
+        USER_NAME="$(id -un "$USER_UID" 2>/dev/null)"
+        [ -n "$USER_NAME" ] && break 2
+    done
+    sleep 2
+done
+
+for VAR in DISPLAY WAYLAND_DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_SESSION_TYPE XDG_CONFIG_HOME XDG_DATA_HOME; do
+    VALUE="$(printf '%s\n' "$ENV" | sed -n "s/^$VAR=//p" | head -n 1)"
+    [ -n "$VALUE" ] && export "$VAR=$VALUE"
+done
+
+export HOME="$(getent passwd "$USER_NAME" | cut -d: -f6)"
+export USER="$USER_NAME"
+export LOGNAME="$USER_NAME"
+export XDG_RUNTIME_DIR="/run/user/$USER_UID"
+export PATH="/usr/local/bin:/usr/bin:/bin"
+
+USER_GROUPS="$(id -Gn "$USER_NAME" | tr ' ' ':')"
+exec chpst -u "$USER_NAME:$USER_GROUPS" otd-daemon
