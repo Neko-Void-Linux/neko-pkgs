@@ -30,3 +30,4 @@ short_desc="Neko Void Gaming Meta Package"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
 license="BSD-2-Clause" # Suppress xlint warning: vlicense
 homepage="https://github.com/neko-void-linux"
+metapackage=yes
