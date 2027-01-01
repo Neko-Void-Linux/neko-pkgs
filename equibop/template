@@ -11,46 +11,46 @@ short_desc="Custom Discord desktop client"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/Equicord/Equibop"
-distfiles="https://github.com/Equicord/Equibop/releases/download/v${version}/equibop_3.3.9_amd64.deb"
+distfiles="https://github.com/Equicord/Equibop/releases/download/v${version}/equibop_${version}_amd64.deb"
 checksum=98f23e1b85a283e9fa734bdd89d99cc23cf3350f66bd5a4fc4ce50eaf5c02fe8
 nostrip=yes
 nopie=yes
 noshlibprovides=yes
 
 do_extract() {
-	local deb_file="${XBPS_SRCDISTDIR}/${pkgname}-${version}/vesktop_${version}_amd64.deb"
+    local deb_file="${XBPS_SRCDISTDIR}/${pkgname}-${version}/equibop_${version}_amd64.deb"
 
-	ar x "${deb_file}"
-	tar -x -f data.tar.xz -C "${wrksrc}"
-	rm -f data.tar.xz control.tar.xz debian-binary
+    ar x "${deb_file}"
+    tar -x -f data.tar.xz -C "${wrksrc}"
+    rm -f data.tar.xz control.tar.xz debian-binary
 }
 
 do_install() {
-	vmkdir usr/share/applications
-	vmkdir usr/share/icons
-	vmkdir usr/share/doc/equibop
-	vmkdir opt/Equibop
+    vmkdir usr/share/applications
+    vmkdir usr/share/icons
+    vmkdir usr/share/doc/equibop
+    vmkdir opt/Equibop
 
-	vcopy "${wrksrc}/usr/share/applications/equibop.desktop" usr/share/applications
-	vcopy "${wrksrc}/usr/share/icons/*" usr/share/icons
-	vcopy "${wrksrc}/usr/share/doc/equibop/*" usr/share/doc/equibop
-	vcopy "${wrksrc}/opt/Equibop/*" opt/Equibop
+    vcopy "${wrksrc}/usr/share/applications/equibop.desktop" usr/share/applications
+    vcopy "${wrksrc}/usr/share/icons/*" usr/share/icons
+    vcopy "${wrksrc}/usr/share/doc/equibop/*" usr/share/doc/equibop
+    vcopy "${wrksrc}/opt/Equibop/*" opt/Equibop
 
-	if [ -f "${DESTDIR}/usr/share/applications/equibop.desktop" ]; then
-		sed -i \
-			-e 's|^Exec=.*|Exec=equibop %U|' \
-			-e 's|^TryExec=.*|TryExec=equibop|' \
-			"${DESTDIR}/usr/share/applications/equibop.desktop"
-	fi
+    if [ -f "${DESTDIR}/usr/share/applications/equibop.desktop" ]; then
+        sed -i \
+            -e 's|^Exec=.*|Exec=equibop %U|' \
+            -e 's|^TryExec=.*|TryExec=equibop|' \
+            "${DESTDIR}/usr/share/applications/equibop.desktop"
+    fi
 
-	if [ -f "${DESTDIR}/opt/Equibop/chrome-sandbox" ]; then
-		chmod 4755 "${DESTDIR}/opt/Equibop/chrome-sandbox"
-	fi
+    if [ -f "${DESTDIR}/opt/Equibop/chrome-sandbox" ]; then
+        chmod 4755 "${DESTDIR}/opt/Equibop/chrome-sandbox"
+    fi
 
-	vmkdir usr/bin
-	ln -sf /opt/Equibop/equibop "${DESTDIR}/usr/bin/equibop"
-	chmod 755 "${DESTDIR}/opt/Equibop/equibop"
+    vmkdir usr/bin
+    ln -sf /opt/Equibop/equibop "${DESTDIR}/usr/bin/equibop"
+    chmod 755 "${DESTDIR}/opt/Equibop/equibop"
 
-	vlicense "${wrksrc}/opt/Equibop/LICENSE.electron.txt" LICENSE.electron
-	vlicense "${wrksrc}/opt/Equibop/LICENSES.chromium.html" LICENSES.chromium.html
+    vlicense "${wrksrc}/opt/Equibop/LICENSE.electron.txt" LICENSE.electron
+    vlicense "${wrksrc}/opt/Equibop/LICENSES.chromium.html" LICENSES.chromium.html
 }
