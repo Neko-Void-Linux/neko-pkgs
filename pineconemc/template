@@ -1,7 +1,7 @@
 # Template file for 'pineconemc'
 pkgname=pineconemc
 version=12.0.0
-revision=1
+revision=2
 archs="x86_64* aarch64*"
 build_style=cmake
 configure_args="-DLauncher_BUILD_PLATFORM=Void"
@@ -36,10 +36,9 @@ pre_configure() {
 		libraries/launcher/CMakeLists.txt
 
 	# Avoid GCC/Qt6 header warning-as-error failures
-	vsed -i -e 's/ -Werror//g' launcher/CMakeLists.txt
+	vsed -i -e 's/ launcher/CMakeLists.txt
 }
 
 post_install() {
-	ln -sf elyprismlauncher "${DESTDIR}/usr/bin/pineconemc"
-	vdoc "${FILESDIR}/README.voidlinux"
+	ln -sf pineconemc "${DESTDIR}/usr/bin/elyprismlauncher"
 }
