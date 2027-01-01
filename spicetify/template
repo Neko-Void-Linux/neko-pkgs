@@ -1,6 +1,6 @@
 # Template file for 'spicetify'
 pkgname=spicetify
-version=2.46.7
+version=2.47.0
 revision=1
 build_style=go
 go_import_path="github.com/spicetify/cli"
@@ -10,7 +10,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="LGPL-2.1-only"
 homepage="https://spicetify.app/"
 distfiles="https://github.com/spicetify/cli/archive/refs/tags/v${version}.tar.gz"
-checksum=b6609b1f62cd2ee6bd8a6c4512d010f9ef041a219ae615cfa1d2c0904bb74729
+checksum=35863369febfcf8bde5f880fecd5c58e8ccb42e9466206e11e25bc65059f3d40
 
 post_install() {
 	vmkdir usr/share/spicetify-cli
