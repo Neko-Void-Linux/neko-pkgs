@@ -1,9 +1,10 @@
 # Template file for 'yolk'
 pkgname=yolk
 version=1.3.0
-revision=1
+revision=2
 archs="x86_64"
-wrksrc=yolk_dots-x86_64-unknown-linux-gnu
+create_wrksrc=yes
+build_wrksrc="yolk_dots-x86_64-unknown-linux-gnu"
 short_desc="Painfree Templated Dotfile Management"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
 license="MIT OR Apache-2.0"
@@ -13,6 +14,6 @@ checksum=e78bec5d1121e02fb6bb656ba20b3f5ac0df93cc9a1d8eb86cb466c3998e11f9
 noshlibprovides=yes
 
 do_install() {
-    vbin yolk yolk
-    vlicense LICENSE.md
+	vbin yolk yolk
+	vlicense LICENSE.md
 }
