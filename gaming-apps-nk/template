@@ -2,6 +2,7 @@
 pkgname=gaming-apps-nk
 version=1.0
 revision=4
+archs="x86_64"
 metapackage=yes
 depends="
 gaming-nk
