@@ -17,4 +17,4 @@ if [ -n "$CROSS_BUILD" ]; then
 	configure_args+=" -DQT_HOST_PATH=/usr"
 fi
 
-// dont edit before 0.4.0
+# dont edit before 0.4.0
