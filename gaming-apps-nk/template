@@ -1,7 +1,7 @@
 # Template file for 'gaming-apps-nk'
 pkgname=gaming-apps-nk
 version=1.0
-revision=1
+revision=3
 metapackage=yes
 depends="
 gaming-nk
@@ -24,3 +24,4 @@ short_desc="Neko Void Gaming Apps Meta Package"
 maintainer="JMX369 <jesusmxyx@gmail.com>"
 license="BSD-2-Clause" # Suppress xlint warning: vlicense
 homepage="https://github.com/neko-void-linux"
+metapackage=yes
