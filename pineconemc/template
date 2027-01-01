@@ -22,23 +22,6 @@ provides="PineconeMC-${version}_${revision}
 conflicts="PineconeMC>=0 elyprismlauncher>=0"
 replaces="PineconeMC>=0 elyprismlauncher>=0 pineconemc-bin>=0"
 
-if [ -z "$XBPS_CHECK_PKGS" ]; then
-	configure_args+=" -DBUILD_TESTING=OFF"
-fi
-
-pre_configure() {
-	export JAVA_HOME=/usr/lib/jvm/openjdk17
-	export PATH="${JAVA_HOME}/bin:${PATH}"
-
-	# OpenJDK 17+ warns/fails on legacy Java 7 targets under -Xlint
-	vsed -i -e 's/-target 7 -source 7/-target 8 -source 8/g' \
-		libraries/javacheck/CMakeLists.txt \
-		libraries/launcher/CMakeLists.txt
-
-	# Avoid GCC/Qt6 header warning-as-error failures
-	vsed -i -e 's/ launcher/CMakeLists.txt
-}
-
 post_install() {
 	ln -sf pineconemc "${DESTDIR}/usr/bin/elyprismlauncher"
 }
