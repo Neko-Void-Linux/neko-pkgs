@@ -1,6 +1,6 @@
 # Template file for 'gpu-screen-recorder-nk'
 pkgname=gpu-screen-recorder-nk
-version=6.2.4
+version=6.2.6
 revision=1
 build_style=meson
 configure_args="-Dcapabilities=false -Dsystemd=false"
@@ -16,6 +16,6 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://git.dec05eba.com/gpu-screen-recorder/about"
 distfiles="https://dec05eba.com/snapshot/gpu-screen-recorder.git.${version}.tar.gz"
-checksum=7074961abcfaea2bd2b21ddfd495525182b27c2d824eb93207b642a4f5b0fd2b
+checksum=f7f9f3e161d19ab1d4e8f9d1493ba189645ccec268bbfa41c5d4278cb338b4ef
 provides="gpu-screen-recorder-${version}_${revision}"
 replaces="gpu-screen-recorder>=0"

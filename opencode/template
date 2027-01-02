@@ -1,6 +1,6 @@
 # Template file for 'opencode'
 pkgname=opencode
-version=2.6.7
+version=2.7.0
 revision=1
 archs="x86_64"
 hostmakedepends="tar"
@@ -10,7 +10,7 @@ maintainer="Soanvig <soanvig@gmail.com>"
 license="MIT"
 homepage="https://opencode.ai"
 distfiles="https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-linux-x64.tar.gz>opencode-bin_${version}_x86_64.tar.gz"
-checksum=528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217
+checksum=da3079ad0a80fa2c4c751ac5a14e1d6f7877f2529cbc417a039fe563e7171c60
 replaces="opencode-bin>=0"
 provides="opencode-bin-${version}_${revision}"
 noshlibprovides=yes

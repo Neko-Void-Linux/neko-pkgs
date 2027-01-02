@@ -1,29 +1,26 @@
 # Template file for 'opentabletdriver-nk'
 pkgname=opentabletdriver-nk
-version=0.6.7
-revision=6
+version=0.6.8.1
+revision=1
 archs="x86_64"
 create_wrksrc=yes
-hostmakedepends="curl tar"
+build_wrksrc="opentabletdriver-Simple"
 depends="icu dotnet-runtime-nk"
 short_desc="Open source, cross-platform, user-mode tablet driver"
 maintainer="JavierC <franckey@javierc.online>"
 license="GPL-3.0-or-later"
 homepage="https://opentabletdriver.net"
+distfiles="https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/opentabletdriver-${version}_linux-x64_simple.tar.gz"
+checksum=ca32ea69dc63fbf50aab8513d6950522a09646b60433c2d24966a5de0d9a3a25
+noshlibprovides=yes
 nostrip=yes
 nodebug=yes
-wrksrc="${pkgname}-${version}"
-
-do_fetch() {
-	mkdir -p "${wrksrc}"
-	curl -fsSL "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/opentabletdriver-${version}_linux-x64_simple.tar.gz" | tar xzf - -C "${wrksrc}"
-}
 
 do_install() {
 	vmkdir usr/lib/opentabletdriver
-	vcopy "opentabletdriver-Simple/bin/*" usr/lib/opentabletdriver
+	vcopy "bin/*" usr/lib/opentabletdriver
 
-	vinstall opentabletdriver-Simple/70-opentabletdriver.rules 644 usr/lib/udev/rules.d
+	vinstall 70-opentabletdriver.rules 644 usr/lib/udev/rules.d
 	vinstall ${FILESDIR}/71-letsketch.rules 644 usr/lib/udev/rules.d
 	vinstall ${FILESDIR}/blacklist-letsketch.conf 644 usr/lib/modprobe.d
 	vinstall ${FILESDIR}/uinput.conf 644 usr/lib/modules-load.d

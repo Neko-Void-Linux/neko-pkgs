@@ -1,26 +1,17 @@
 # Template file for 'dotnet-runtime-nk'
 pkgname=dotnet-runtime-nk
-version=8.0.25
-revision=2
+version=8.0.34
+revision=1
 archs="x86_64"
-wrksrc="${pkgname}-${version}"
-hostmakedepends="curl tar xz"
+create_wrksrc=yes
 depends="icu ca-certificates zlib mit-krb5 libgcc"
 short_desc=".NET 8.0 Runtime"
-maintainer="javierc"
+maintainer="JavierC <franckey@javierc.online>"
 license="MIT"
 homepage="https://dotnet.microsoft.com/"
-
-do_fetch() {
-	mkdir -p "${XBPS_SRCDISTDIR}/${wrksrc}"
-	curl -fsSL "https://builds.dotnet.microsoft.com/dotnet/Runtime/${version}/dotnet-runtime-${version}-linux-x64.tar.gz" \
-		-o "${XBPS_SRCDISTDIR}/${wrksrc}/dotnet-runtime-${version}-linux-x64.tar.gz"
-}
-
-do_extract() {
-	mkdir -p "${wrksrc}"
-	tar -xzf "${XBPS_SRCDISTDIR}/${wrksrc}/dotnet-runtime-${version}-linux-x64.tar.gz" -C "${wrksrc}"
-}
+distfiles="https://builds.dotnet.microsoft.com/dotnet/Runtime/${version}/dotnet-runtime-${version}-linux-x64.tar.gz"
+checksum=eeeccf584ed7f114294eb8feec068f995573c9c2fe058294b5f46df46bbbd10c
+noshlibprovides=yes
 
 do_install() {
 	vmkdir etc/dotnet
@@ -30,4 +21,5 @@ do_install() {
 
 	vmkdir usr/bin
 	ln -sf /usr/lib/dotnet/dotnet "${DESTDIR}/usr/bin/dotnet"
+	vlicense LICENSE.txt
 }

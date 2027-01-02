@@ -1,6 +1,6 @@
 # Template file for 'repomix'
 pkgname=repomix
-version=1.19.0
+version=1.20.0
 revision=1
 archs="x86_64*"
 hostmakedepends="nodejs"
@@ -11,7 +11,7 @@ license="MIT"
 homepage="https://github.com/yamadashy/repomix"
 changelog="https://github.com/yamadashy/repomix/releases"
 distfiles="https://github.com/yamadashy/repomix/archive/v${version}.tar.gz"
-checksum=0add59735e9cacd000705821e0751d20aae4ad07adf9454224985e8179b036f4
+checksum=47fbcaf1bd0e1b4ba86abd58dd3b6991d3e039ffd985dbfff842e488d0159c90
 
 do_build() {
 	npm install --no-audit --no-fund
