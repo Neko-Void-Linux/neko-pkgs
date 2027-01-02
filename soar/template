@@ -1,6 +1,6 @@
 # Template file for 'soar'
 pkgname=soar
-version=0.15.0
+version=0.15.1
 revision=1
 hostmakedepends="cargo"
 short_desc="Portable package manager and downloader for Linux"
@@ -9,7 +9,7 @@ license="MIT"
 homepage="https://github.com/pkgforge/soar"
 changelog="https://github.com/pkgforge/soar/releases"
 distfiles="https://github.com/pkgforge/soar/archive/v${version}.tar.gz"
-checksum=942e9aa9e34dbe696c11ace35ca35859a73560b3cf3c155155fc233ca19699ff
+checksum=d930a1a8dd6120ca7805eccc415d6f837f03cc0008cb3153a98a0ff5f83f0444
 
 replaces="soar-git>=0"
 provides="soar-git-${version}_${revision}"
