@@ -1,125 +1,53 @@
 # Template file for 'hydra-launcher'
 pkgname=hydra-launcher
-version=4.4.3
+version=5.0.4
 revision=1
 archs="x86_64"
+_hash=b6b6f07
+_site="https://github.com/hydralauncher/hydra/releases/download"
 create_wrksrc=yes
 hostmakedepends="bsdtar"
-depends="gtk+3 nss alsa-lib nspr at-spi2-core libsecret libnotify libXtst
- libXScrnSaver eudev-libudev libcups libXrandr libXcomposite libXdamage
- libxkbcommon libgbm mesa-dri xrandr hicolor-icon-theme p7zip python3
- libtorrent-rasterbar-python3 xdg-utils"
+depends="alsa-lib cairo eudev-libudev fontconfig gdk-pixbuf glib gtk+3
+ libdav1d libgcc libpipewire libsoup3 libssl3 libstdc++ libva libvdpau libX11
+ libxcb libxkbcommon libxkbcommon-x11 libwebkit2gtk41 python3 xdg-utils zlib"
 short_desc="Game launcher with built-in bittorrent client"
 maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/hydralauncher/hydra"
-distfiles="https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher_${version}_amd64.deb"
-checksum=1091b3f2770b9f3669e57d6eba74a9aa226fb60852dbb9af8a848c7c3c86d458
+distfiles="${_site}/v${version}/Hydra-Neo-${version}-${_hash}-amd64.deb"
+checksum=2f69865fafbb4d83527e23199dad9bd5bc21c6ff5275f796e7e213b8104ec9f0
+python_version=ignore
+nostrip=yes
+nopie=yes
+noverifyrdeps=yes
+noshlibprovides=yes
 provides="hydra-launcher-bin-${version}_${revision}"
 replaces="hydra-launcher-bin>=0"
-nostrip=yes
-noshlibprovides=yes
-noverifyrdeps=yes
-nopie=yes
-python_version=ignore
 
 do_extract() {
-	local _deb="${XBPS_SRCDISTDIR}/${pkgname}-${version}/hydralauncher_${version}_amd64.deb"
+	local _deb="${XBPS_SRCDISTDIR}/${pkgname}-${version}"
+	_deb="${_deb}/Hydra-Neo-${version}-${_hash}-amd64.deb"
 
 	bsdtar -x -f "${_deb}" -C "${wrksrc}"
 	local _data
-	_data=$(ls "${wrksrc}"/data.tar.* 2>/dev/null | head -n1)
+	_data=$(find "${wrksrc}" -maxdepth 1 -name 'data.tar.*' -print -quit)
 	if [ -z "${_data}" ]; then
 		msg_error "No se encontro data.tar.* dentro del .deb\n"
 	fi
 	bsdtar -x -f "${_data}" -C "${wrksrc}"
-	rm -f "${wrksrc}"/control.tar.* "${wrksrc}"/debian-binary "${wrksrc}"/data.tar.*
+	rm -f "${wrksrc}"/control.tar.* "${wrksrc}"/debian-binary \
+		"${wrksrc}"/data.tar.*
 }
 
 do_install() {
-	vmkdir opt
+	vcopy opt/hydra-neo opt
+	vinstall usr/share/applications/hydra-neo.desktop 644 \
+		usr/share/applications
+	vinstall usr/share/icons/hicolor/256x256/apps/hydra-neo.png 644 \
+		usr/share/icons/hicolor/256x256/apps
 	vmkdir usr/bin
-	vmkdir usr/share
-
-	if [ ! -d "${wrksrc}/opt/Hydra" ]; then
-		msg_error "No se encontro ${wrksrc}/opt/Hydra tras extraer el .deb\n"
-	fi
-
-	vcopy "${wrksrc}/opt/Hydra" opt/
-
-	vmkdir opt/Hydra/resources/app.asar.unpacked/python
-	for f in main.py torrent_downloader.py; do
-		if [ -f "${FILESDIR}/${f}" ]; then
-			vcopy "${FILESDIR}/${f}" opt/Hydra/resources/app.asar.unpacked/python/
-		elif [ -f "${wrksrc}/${f}" ]; then
-			vcopy "${wrksrc}/${f}" opt/Hydra/resources/app.asar.unpacked/python/
-		else
-			msg_error "Falta ${f} (no esta en FILESDIR ni en wrksrc)\n"
-		fi
-	done
-
-	local rpc_dir="${DESTDIR}/opt/Hydra/resources/hydra-python-rpc"
-	if [ -d "${rpc_dir}" ]; then
-		rm -rf "${rpc_dir:?}"/*
-		vmkdir opt/Hydra/resources/hydra-python-rpc/bin
-
-		ln -sf /usr/bin/python3 "${rpc_dir}/python3"
-		ln -sf /usr/bin/python3 "${rpc_dir}/python"
-		ln -sf /usr/bin/python3 "${rpc_dir}/bin/python"
-
-		cat << 'EOF' > "${rpc_dir}/hydra-python-rpc"
-#!/bin/bash
-exec /usr/bin/python3 /opt/Hydra/resources/app.asar.unpacked/python/main.py "$@"
-EOF
-		chmod 755 "${rpc_dir}/hydra-python-rpc"
-	fi
-
-	rm -f "${DESTDIR}/opt/Hydra/chrome-sandbox"
-
-	if [ -f "${DESTDIR}/opt/Hydra/hydralauncher" ]; then
-		mv "${DESTDIR}/opt/Hydra/hydralauncher" "${DESTDIR}/opt/Hydra/hydralauncher.bin"
-	fi
-
-	cat << 'EOF' > "${DESTDIR}/opt/Hydra/hydralauncher"
-#!/bin/bash
-export PATH="/usr/bin:$PATH"
-exec /opt/Hydra/hydralauncher.bin --no-sandbox --disable-gpu-sandbox "$@"
-EOF
-	chmod 755 "${DESTDIR}/opt/Hydra/hydralauncher"
-
-	ln -sf /opt/Hydra/hydralauncher "${DESTDIR}/usr/bin/hydra-launcher"
-
-	if [ -d "${wrksrc}/usr/share/applications" ]; then
-		vcopy "${wrksrc}/usr/share/applications" usr/share/
-	fi
-
-	if [ -f "${DESTDIR}/usr/share/applications/hydralauncher.desktop" ]; then
-		sed -i \
-			-e 's|^Exec=.*|Exec=hydra-launcher %U|' \
-			-e 's|^TryExec=.*|TryExec=hydra-launcher|' \
-			"${DESTDIR}/usr/share/applications/hydralauncher.desktop"
-	fi
-
-	if [ -d "${wrksrc}/usr/share/icons" ]; then
-		vcopy "${wrksrc}/usr/share/icons" usr/share/
-	fi
-
-	vmkdir usr/share/pixmaps
-	if [ -f "${DESTDIR}/usr/share/icons/hicolor/512x512/apps/hydralauncher.png" ]; then
-		ln -sf /usr/share/icons/hicolor/512x512/apps/hydralauncher.png \
-			"${DESTDIR}/usr/share/pixmaps/hydralauncher.png"
-		ln -sf /usr/share/icons/hicolor/512x512/apps/hydralauncher.png \
-			"${DESTDIR}/usr/share/pixmaps/hydra-launcher.png"
-	fi
-
-	if [ -f "${wrksrc}/opt/Hydra/LICENSE.electron.txt" ]; then
-		vlicense "${wrksrc}/opt/Hydra/LICENSE.electron.txt"
-	fi
-	if [ -f "${wrksrc}/opt/Hydra/LICENSE" ]; then
-		vlicense "${wrksrc}/opt/Hydra/LICENSE"
-	fi
-
-	find "${DESTDIR}/opt/Hydra" -type f \
-		\( -name "liblog.so" -o -name "libc.musl-x86_64.so.1" -o -name "*.pyc" \) \
-		-delete 2>/dev/null || true
+	ln -sf /opt/hydra-neo/hydra "${DESTDIR}/usr/bin/hydra-neo"
+	ln -sf hydra-neo "${DESTDIR}/usr/bin/hydra-launcher"
+	vlicense opt/hydra-neo/LICENSE
+	vlicense opt/hydra-neo/NOTICE
 }
