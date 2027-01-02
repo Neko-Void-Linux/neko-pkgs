@@ -8,18 +8,18 @@ configure_args="-DLSFGVK_BUILD_UI=ON -DLSFGVK_INSTALL_XDG_FILES=ON
  -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_COMPILER_AR=/usr/bin/llvm-ar
  -DCMAKE_CXX_COMPILER_RANLIB=/usr/bin/llvm-ranlib
  -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON"
-hostmakedepends="cmake clang llvm pkg-config gcc libstdc++-devel"
+hostmakedepends="cmake clang llvm pkg-config gcc libstdc++-devel git"
 makedepends="Vulkan-Headers qt6-base-devel qt6-declarative-devel"
 depends="vulkan-loader Vulkan-Tools mesa"
 short_desc="Lossless Scaling frame generation for Linux via Vulkan"
 maintainer="JavierC <javiercyt@atomicmail.io>"
-license="GPL-3.0-only"
+license="CC-BY-NC-ND-4.0"
 homepage="https://lsfg-vk.dev"
 changelog="https://git.lsfg-vk.dev/lsfg-vk/log/"
-distfiles="https://git.lsfg-vk.dev/lsfg-vk/snapshot/lsfg-vk-${_ver}.tar.xz"
-checksum=f07c82b2bb58c65c0e4053529f430de44bd1c3f46f5915d82f38797ea5aff784
-create_wrksrc=yes
-build_wrksrc="lsfg-vk-${_ver}"
 noshlibprovides=yes
 replaces="lsfg-vk-git>=0"
 provides="lsfg-vk-git-${version}_${revision}"
+
+do_fetch() {
+	git clone --depth 1 --branch "${_ver}" https://git.lsfg-vk.dev/lsfg-vk.git "${wrksrc}"
+}
