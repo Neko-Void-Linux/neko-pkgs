@@ -40,6 +40,7 @@ do_extract() {
 }
 
 do_install() {
+	vmkdir opt
 	vcopy opt/hydra-neo opt
 	vinstall usr/share/applications/hydra-neo.desktop 644 \
 		usr/share/applications
